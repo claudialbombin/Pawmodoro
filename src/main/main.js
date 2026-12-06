@@ -3,6 +3,7 @@
 const { app, ipcMain, screen, Notification } = require('electron');
 const { getStore } = require('./store');
 const catWindow = require('./cat-window');
+const breakWindow = require('./break-window');
 const tray = require('./tray');
 const keyboard = require('./keyboard-listener');
 const { FocusTimer } = require('./timer');
@@ -48,7 +49,18 @@ function startTypingBuddy() {
 function timerMenu() {
   const state = timer.snapshot();
   if (state.phase === 'idle') {
-    return [{ label: `Start focus (${state.focusMinutes} min)`, click: () => timer.start() }];
+    return [
+      { label: `Start focus (${state.focusMinutes} min)`, click: () => timer.start() },
+      { label: 'Take a break now', click: () => timer.startBreak() },
+    ];
+  }
+  if (state.phase === 'break') {
+    return [
+      state.paused
+        ? { label: 'Resume break', click: () => timer.resume() }
+        : { label: 'Pause break', click: () => timer.pause() },
+      { label: 'Skip break', click: () => timer.skipBreak() },
+    ];
   }
   return [
     state.paused
@@ -70,6 +82,7 @@ function setupTimer(store) {
   let lastPaused = null;
   timer.on('state', (state) => {
     catWindow.sendToCat('timer:state', state);
+    breakWindow.sync(state);
     if (guard) guard.update(state);
     tray.setTrayTitle(state.phase === 'idle' ? '' : TimerMath.formatClock(state.remainingMs));
     // Rebuilding the menu every second is wasteful; only do it on changes.
@@ -81,7 +94,15 @@ function setupTimer(store) {
   });
   timer.on('focus-complete', () => {
     catWindow.sendToCat('timer:focus-complete');
-    notify('Focus session done', 'Nice work! Time to stretch your legs.');
+    const { enabled, minutes } = timer.breakSettings();
+    notify(
+      'Focus session done',
+      enabled ? `Nice work! Enjoy a ${minutes}-minute break.` : 'Nice work!'
+    );
+  });
+  timer.on('break-complete', () => {
+    catWindow.sendToCat('timer:break-complete');
+    notify('Break is over', 'Ready for another round when you are.');
   });
   timer.restore();
 }
@@ -166,6 +187,7 @@ function registerIpc() {
   ipcMain.handle('timer:get-state', () => timer.snapshot());
   ipcMain.on('timer:toggle', () => timer.toggle());
   ipcMain.on('timer:stop', () => timer.stop());
+  ipcMain.on('timer:skip-break', () => timer.skipBreak());
   ipcMain.on('timer:set-minutes', (_event, minutes) => timer.setFocusMinutes(minutes));
 }
 
