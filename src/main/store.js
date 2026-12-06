@@ -23,6 +23,15 @@ const defaults = {
   timer: {
     focusMinutes: 25,
   },
+  sounds: {
+    // Off by default: key sounds play for every key press on the system.
+    enabled: false,
+    set: 'classic', // 'classic' | 'deep' | 'crisp' | 'soft' | 'custom'
+    volume: 0.5,
+    purr: true,
+    customFile: null,
+    customName: null,
+  },
   breaks: {
     enabled: true,
     minutes: 5,
