@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pawmodoro — a free cat (or dog) companion for focused work</title>
+    <meta
+      name="description"
+      content="Pawmodoro is a free desktop cat (or dog) that taps along while you type, runs a focus timer, keeps distractions away and naps with you on breaks. macOS, Windows and Linux."
+    />
+    <meta property="og:title" content="Pawmodoro — a free cat (or dog) companion for focused work" />
+    <meta
+      property="og:description"
+      content="A little cat or dog for your desktop that keeps you company while you focus. Free, offline, no account."
+    />
+    <meta name="theme-color" content="#f6f1ff" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="nav container" aria-label="Main">
+        <a class="home-link" data-home-link href="https://claudialbombin.github.io/#">&larr; Claudia López</a>
+        <a class="logo" href="#top" aria-label="Pawmodoro home">
+          <span class="logo-cat" id="logo-cat" aria-hidden="true"></span>
+          <span>Pawmodoro</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#coats" data-i18n="nav.coats">Coats</a></li>
+          <li><a href="#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+          <li>
+            <a href="https://github.com/claudialbombin/Pawmodoro" data-i18n="nav.github">GitHub</a>
+          </li>
+        </ul>
+        <div class="nav-actions">
+          <a class="button small" href="#download" data-i18n="nav.download">Download free</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero ------------------------------------------------------------ -->
+      <section class="hero container" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Free for macOS, Windows &amp; Linux</p>
+          <h1 data-i18n-html="hero.title">A tiny cat for your desk.<br /><em>A big help for your focus.</em></h1>
+          <p class="lead" data-i18n="hero.lead">
+            Pawmodoro is a little cat (or dog) that lives in the corner of your screen. It taps along
+            while you type, keeps time while you work, shoos away distractions and curls up for a nap when it's
+            break time.
+          </p>
+          <div class="hero-buttons" id="hero-buttons">
+            <a class="button" data-os="mac" href="#download" data-i18n="hero.downloadMac">Download for macOS</a>
+            <a class="button" data-os="windows" href="#download" data-i18n="hero.downloadWindows">Download for Windows</a>
+            <a class="button" data-os="linux" href="#download" data-i18n="hero.downloadLinux">Download for Linux</a>
+          </div>
+          <p class="hero-note" data-i18n="hero.note">No account. No subscription. No paywall. Just a cat (or a dog).</p>
+        </div>
+
+        <div class="demo" aria-label="Interactive preview">
+          <div class="demo-window">
+            <div class="demo-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="demo-hints" aria-hidden="true">
+              <span class="chip" data-i18n="demo.hintType">⌨️ type below</span>
+              <span class="chip" data-i18n="demo.hintClock">⏰ click the clock</span>
+              <span class="chip" data-i18n="demo.hintPet">🤚 hold to pet</span>
+            </div>
+            <label class="sr-only" for="demo-input" data-i18n="demo.inputLabel">Type here to play with the cat</label>
+            <textarea
+              id="demo-input"
+              class="demo-input"
+              rows="4"
+              data-i18n-placeholder="demo.placeholder"
+              placeholder="Type anything here and watch the paws go…"
+            ></textarea>
+            <div class="demo-cat-area">
+              <button class="demo-clock" id="demo-clock" type="button" aria-label="Start a demo focus session">
+                <span id="demo-clock-face">25</span>
+              </button>
+              <div class="demo-cat" id="demo-cat" role="img" aria-label="A cartoon cat sitting at a tiny keyboard"></div>
+              <div class="demo-bubble" id="demo-bubble" role="status"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coat strip --------------------------------------------------------- -->
+      <section class="coat-strip" aria-labelledby="strip-title">
+        <div class="container">
+          <h2 class="strip-title" id="strip-title" data-i18n="strip.title">Pick your buddy</h2>
+          <div class="strip-buttons" id="coat-strip" role="radiogroup" aria-labelledby="strip-title"></div>
+        </div>
+      </section>
+
+      <!-- Coats -------------------------------------------------------------- -->
+      <section class="section container" id="coats">
+        <div class="section-head">
+          <h2 data-i18n-html="coats.title">Ten cats, five dogs, <em>one very good buddy</em></h2>
+          <p data-i18n="coats.lead">
+            Every coat is drawn from scratch: from a sleek black cat to a cloud-soft longhair, plus a
+            golden retriever, a black Labrador, a dalmatian, a corgi and a dachshund. Dress yours up
+            with a hat, a pair of glasses or something nice around the neck.
+          </p>
+        </div>
+        <div class="coat-gallery" id="coat-gallery"></div>
+        <ul class="tag-list" aria-label="Accessory types">
+          <li class="tag" data-i18n="coats.tagHats">🎩 Hats</li>
+          <li class="tag" data-i18n="coats.tagGlasses">🕶️ Glasses</li>
+          <li class="tag" data-i18n="coats.tagNeck">🎀 Collars &amp; bows</li>
+        </ul>
+      </section>
+
+      <!-- Feature chips -------------------------------------------------------- -->
+      <section class="section container" id="features">
+        <div class="section-head">
+          <h2 data-i18n-html="features.title">What your cat <em>can do</em></h2>
+          <p data-i18n="features.lead">Seven small things that add up to calmer, more focused days.</p>
+        </div>
+        <nav class="feature-chips" aria-label="Features">
+          <a class="chip" href="#f-typing" data-i18n="features.chipTyping">⌨️ Typing buddy</a>
+          <a class="chip" href="#f-timer" data-i18n="features.chipTimer">⏰ Focus timer</a>
+          <a class="chip" href="#f-guard" data-i18n="features.chipGuard">🛡️ Focus guard</a>
+          <a class="chip" href="#f-nap" data-i18n="features.chipNap">💤 Nap breaks</a>
+          <a class="chip" href="#f-coats" data-i18n="features.chipCoats">🎨 Cats &amp; dogs</a>
+          <a class="chip" href="#f-pet" data-i18n="features.chipPet">🤚 Petting</a>
+          <a class="chip" href="#f-stats" data-i18n="features.chipStats">📊 Stats &amp; settings</a>
+        </nav>
+
+        <article class="feature" id="f-typing">
+          <div class="feature-copy">
+            <span class="feature-icon" aria-hidden="true">⌨️</span>
+            <h3 data-i18n="features.typingTitle">Typing buddy</h3>
+            <p data-i18n="features.typingText">
+              Every key you press, your cat presses too — left paw, right paw, like a tiny co-worker.
+              It only notices that a key went down; what you type is never read or saved.
+            </p>
+          </div>
+          <div class="feature-preview" data-preview="typing"></div>
+        </article>
+
+        <article class="feature reverse" id="f-timer">
+          <div class="feature-copy">
+            <span class="feature-icon" aria-hidden="true">⏰</span>
+            <h3 data-i18n="features.timerTitle">Focus timer</h3>
+            <p data-i18n="features.timerText">
+              Click the little clock on the desk to start a session. Drag it up or down, or scroll over
+              it, to pick anything from 1 to 120 minutes. Click again to pause.
+            </p>
+          </div>
+          <div class="feature-preview" data-preview="timer"></div>
+        </article>
+
+        <article class="feature" id="f-guard">
+          <div class="feature-copy">
+            <span class="feature-icon" aria-hidden="true">🛡️</span>
+            <h3 data-i18n="features.guardTitle">Focus guard</h3>
+            <p data-i18n="features.guardText">
+              Make a list of what tempts you. During a session, if a matching tab or window shows up,
+              your cat shakes its head — and in strict mode, closes or minimizes it for you.
+            </p>
+            <p class="small-print" data-i18n="features.guardNote">
+              It works by matching window and tab titles, so it is a friendly nudge, not a lock.
+            </p>
+          </div>
+          <div class="feature-preview" data-preview="guard"></div>
+        </article>
+
+        <article class="feature reverse" id="f-nap">
+          <div class="feature-copy">
+            <span class="feature-icon" aria-hidden="true">💤</span>
+            <h3 data-i18n="features.napTitle">Nap breaks</h3>
+            <p data-i18n="features.napText">
+              When a session ends your cat curls up in its basket and suggests a way to rest: a
+              stretch, a glass of water, a look out of the window. Prefer it quieter? Let the break
+              tick by in the corner instead.
+            </p>
+          </div>
+          <div class="feature-preview" data-preview="nap"></div>
+        </article>
+
+        <article class="feature" id="f-coats">
+          <div class="feature-copy">
+            <span class="feature-icon" aria-hidden="true">🎨</span>
+            <h3 data-i18n="features.coatsTitle">Ten cats, five dogs</h3>
+            <p data-i18n="features.coatsText">
+              Black, ginger, grey tabby, tuxedo, white, Siamese, Russian Blue, calico, tortoiseshell
+              and fluffy longhair cats, plus a golden retriever, black Labrador, dalmatian, corgi and
+              dachshund. Swap any time — nobody minds.
+            </p>
+          </div>
+          <div class="feature-preview" data-preview="coats"></div>
+        </article>
+
+        <article class="feature reverse" id="f-pet">
+          <div class="feature-copy">
+            <span class="feature-icon" aria-hidden="true">🤚</span>
+            <h3 data-i18n="features.petTitle">Petting</h3>
+            <p data-i18n="features.petText">
+              Press and hold on your cat. Its eyes close, it starts to purr and little hearts float up.
+              Highly recommended between tricky emails.
+            </p>
+          </div>
+          <div class="feature-preview" data-preview="pet"></div>
+        </article>
+
+        <article class="feature" id="f-stats">
+          <div class="feature-copy">
+            <span class="feature-icon" aria-hidden="true">📊</span>
+            <h3 data-i18n="features.statsTitle">Stats &amp; settings</h3>
+            <p data-i18n="features.statsText">
+              Keep a streak going, glance at your last seven days and set a daily goal. Tune the timer,
+              breaks, sounds (four keyboard sets, or your own clip) and the focus guard.
+            </p>
+          </div>
+          <div class="feature-preview" data-preview="stats"></div>
+        </article>
+      </section>
+
+      <!-- How it works ----------------------------------------------------------- -->
+      <section class="section container" id="how">
+        <div class="section-head">
+          <h2 data-i18n-html="how.title">Up and running <em>in a minute</em></h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-number">1</span>
+            <h3 data-i18n="how.step1Title">Download</h3>
+            <p data-i18n="how.step1Text">Grab the installer for your system. It's free, forever.</p>
+          </li>
+          <li>
+            <span class="step-number">2</span>
+            <h3 data-i18n="how.step2Title">Pick a cat</h3>
+            <p data-i18n="how.step2Text">Choose a coat, add a hat if you like, and drag it anywhere on screen.</p>
+          </li>
+          <li>
+            <span class="step-number">3</span>
+            <h3 data-i18n="how.step3Title">Click the clock</h3>
+            <p data-i18n="how.step3Text">Start a session and get to work. Your cat has got your back.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Download --------------------------------------------------------------- -->
+      <section class="section download" id="download">
+        <div class="container download-inner">
+          <div class="download-cat" id="download-cat" aria-hidden="true"></div>
+          <div class="download-copy">
+            <h2 data-i18n-html="download.title">Free — <em>download for your OS</em></h2>
+            <p data-i18n="download.lead">
+              No trial, no licence key, no account. Pawmodoro is an open-source project, and every
+              feature is included.
+            </p>
+            <div class="download-grid">
+              <a class="download-card" data-os="mac" href="https://github.com/claudialbombin/Pawmodoro/releases/latest/download/Pawmodoro-mac.dmg">
+                <strong data-i18n="download.mac">macOS · Intel &amp; Apple silicon</strong>
+                <small>.dmg</small>
+              </a>
+              <a class="download-card" data-os="windows" href="https://github.com/claudialbombin/Pawmodoro/releases/latest/download/Pawmodoro-windows-setup-x64.exe">
+                <strong data-i18n="download.windows">Windows 10 / 11</strong>
+                <small>.exe</small>
+              </a>
+              <a class="download-card" data-os="linux" href="https://github.com/claudialbombin/Pawmodoro/releases/latest/download/Pawmodoro-linux-amd64.deb">
+                <strong data-i18n="download.deb">Debian / Ubuntu</strong>
+                <small>.deb</small>
+              </a>
+              <a class="download-card" data-os="linux" href="https://github.com/claudialbombin/Pawmodoro/releases/latest/download/Pawmodoro-linux-x86_64.AppImage">
+                <strong data-i18n="download.appimage">Any Linux</strong>
+                <small>AppImage</small>
+              </a>
+            </div>
+            <p class="small-print" data-i18n="download.note">
+              The apps aren't signed with a paid certificate, so on first launch macOS may ask you to
+              confirm (right-click → Open) and Windows SmartScreen may show "More info → Run anyway".
+            </p>
+            <p class="small-print">
+              <a href="https://github.com/claudialbombin/Pawmodoro/releases" data-i18n="download.all">All releases and checksums →</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ ---------------------------------------------------------------------- -->
+      <section class="section container" id="faq">
+        <div class="section-head">
+          <h2 data-i18n-html="faq.title">Questions, <em>answered</em></h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary data-i18n="faq.q1">Is it really free?</summary>
+            <p data-i18n="faq.a1">Yes. There is no paid tier, no trial and no ads. The source code is on GitHub under the MIT licence.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q2">Does it read what I type?</summary>
+            <p data-i18n="faq.a2">No. The app only learns that a key was pressed so the paws can move. Letters, words and passwords are never read, stored or sent.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q3">Why does macOS ask for permissions?</summary>
+            <p data-i18n="faq.a3">Accessibility access lets the cat notice key presses in other apps. Automation access lets the focus guard close distracting browser tabs. Both are optional: without them the cat still works, just with fewer tricks.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q4">How does the focus timer work?</summary>
+            <p data-i18n="faq.a4">Click the clock on the desk to start or pause. Before starting, drag up or down or scroll over it to set the length. When the session ends, a break begins automatically (you can turn that off).</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q5">What exactly does the focus guard do?</summary>
+            <p data-i18n="faq.a5">During a session it checks window and tab titles against your list every few seconds. Gentle mode only reminds you; strict mode closes or minimizes the match. It can't see page content. On macOS it also checks browser tab addresses; on Windows and Linux a site that doesn't show its name in the title won't be caught.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q6">Which browsers does the focus guard support?</summary>
+            <p data-i18n="faq.a6">On macOS it can close single tabs in Safari, Chrome, Brave, Edge, Arc, Vivaldi and Opera. On Windows it works with any browser whose window title shows the page. On Linux it needs an X11 session with wmctrl (and xdotool for single tabs); Wayland doesn't allow it.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q7">Does it slow my computer down?</summary>
+            <p data-i18n="faq.a7">It's designed to sit quietly: the cat is a small vector drawing, the timer ticks a few times a second, and nothing runs in the background when you're not in a session.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q8">Can I change keyboard sounds?</summary>
+            <p data-i18n="faq.a8">Pick Classic, Deep, Crisp or Soft, or load your own short audio clip. Sounds are off until you turn them on, and there's a volume slider.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q9">How do I move or hide the cat?</summary>
+            <p data-i18n="faq.a9">Drag it anywhere. Use the tray / menu bar icon (or right-click the cat) to hide it, show it again or send it to another monitor.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q10">Does it work with several monitors and full-screen apps?</summary>
+            <p data-i18n="faq.a10">Yes. The cat remembers which screen it was on and floats above other windows, including full-screen apps on macOS.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q11">Windows says the app is from an unknown publisher. Is that OK?</summary>
+            <p data-i18n="faq.a11">That warning appears for apps without a paid code-signing certificate. Click "More info" and then "Run anyway". You can also build it yourself from the source.</p>
+          </details>
+          <details id="privacy">
+            <summary data-i18n="faq.q12">What about privacy?</summary>
+            <p data-i18n="faq.a12">Everything stays on your computer: settings and stats live in a local file. No account, no analytics, no network requests. This website doesn't use cookies either — it only remembers your language choice in your own browser.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-title" data-i18n-html="footer.title">Less scrolling, <em>more purring.</em></p>
+        <ul class="footer-links">
+          <li><a href="#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+          <li><a href="https://github.com/claudialbombin/Pawmodoro" data-i18n="nav.github">GitHub</a></li>
+          <li><a href="#privacy" data-i18n="footer.privacy">Privacy</a></li>
+        </ul>
+        <p class="footer-small" data-i18n="footer.small">© 2026 Pawmodoro contributors · MIT licence · Made with love for cats and calm desks.</p>
+        <p class="footer-small">
+          <span data-i18n="footer.made">Made by</span>
+          <a class="footer-author" data-home-link href="https://claudialbombin.github.io/#">Claudia López Bombín</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/cat-art.js"></script>
+    <script src="js/coats.js"></script>
+    <script src="js/site.js"></script>
+  </body>
+</html>
