@@ -7,8 +7,11 @@
   const catEl = document.getElementById('cat');
   const DRAG_THRESHOLD = 4;
 
+  let currentCoat = CatArt.DEFAULT_COAT;
+
   function render(coat) {
-    catEl.innerHTML = CatArt.renderCat(coat);
+    if (coat) currentCoat = coat;
+    catEl.innerHTML = CatArt.renderCat(currentCoat);
   }
 
   // --- blinking --------------------------------------------------------------
@@ -100,5 +103,5 @@
   render();
   scheduleBlink();
 
-  window.Pawmodoro.catView = { element: catEl, render };
+  window.Pawmodoro.catView = { element: catEl, render, getCoat: () => currentCoat };
 })();
