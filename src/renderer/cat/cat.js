@@ -3,15 +3,35 @@
 (function () {
   'use strict';
 
-  const { CatArt } = window.Pawmodoro;
+  const { CatArt, Coats } = window.Pawmodoro;
   const catEl = document.getElementById('cat');
   const DRAG_THRESHOLD = 4;
 
-  let currentCoat = CatArt.DEFAULT_COAT;
+  let currentCoat = Coats.byId(Coats.DEFAULT_COAT_ID);
+  let currentAccessories = {};
 
-  function render(coat) {
+  function render(coat, accessories) {
     if (coat) currentCoat = coat;
-    catEl.innerHTML = CatArt.renderCat(currentCoat);
+    if (accessories) currentAccessories = accessories;
+    catEl.innerHTML = CatArt.renderCat(currentCoat, {
+      extras: CatArt.renderAccessories(currentAccessories),
+    });
+  }
+
+  // Redraw when the coat or accessories change in the settings window.
+  let lastLook = '';
+  function applySettings(settings) {
+    const look = JSON.stringify(settings.cat);
+    if (look === lastLook) return;
+    lastLook = look;
+    const coat = Coats.byId(settings.cat.coat);
+    if (catEl.classList.contains('napping')) {
+      currentCoat = coat;
+      currentAccessories = settings.cat.accessories;
+      catEl.innerHTML = CatArt.renderSleepingCat(coat);
+    } else {
+      render(coat, settings.cat.accessories);
+    }
   }
 
   // --- blinking --------------------------------------------------------------
@@ -102,6 +122,8 @@
 
   render();
   scheduleBlink();
+  window.meow.settings.get().then(applySettings);
+  window.meow.settings.onChanged(applySettings);
 
   window.Pawmodoro.catView = { element: catEl, render, getCoat: () => currentCoat };
 })();

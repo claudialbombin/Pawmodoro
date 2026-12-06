@@ -377,3 +377,66 @@ select:focus-visible {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+/* --- coat picker ---------------------------------------------------------------- */
+
+.coat-hero {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.coat-preview svg {
+  width: 180px;
+  height: 171px;
+}
+
+.coat-hero-side h2 {
+  font-size: 18px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.accessory-list select {
+  min-width: 150px;
+}
+
+.coat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.coat-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: #faf8ff;
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    border-color 120ms ease;
+}
+
+.coat-option:hover {
+  transform: translateY(-2px);
+}
+
+.coat-option.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.coat-thumb svg {
+  width: 72px;
+  height: 64px;
+}
