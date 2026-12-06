@@ -2,10 +2,18 @@
 // VALIDATORS, and every value is sanitised before it reaches the store.
 const { ipcMain, BrowserWindow } = require('electron');
 const GuardMatch = require('../shared/guard-match');
+const { COATS } = require('../shared/coats');
+const { ACCESSORY_OPTIONS } = require('../shared/cat-art');
+
+const accessoryIds = (slot) => ACCESSORY_OPTIONS[slot].map((option) => option.id);
 
 const oneOf = (...allowed) => (value) => (allowed.includes(value) ? value : undefined);
 
 const VALIDATORS = {
+  'cat.coat': oneOf(...COATS.map((coat) => coat.id)),
+  'cat.accessories.hat': oneOf(...accessoryIds('hat')),
+  'cat.accessories.glasses': oneOf(...accessoryIds('glasses')),
+  'cat.accessories.neck': oneOf(...accessoryIds('neck')),
   'guard.mode': oneOf('off', 'gentle', 'strict'),
   'guard.action': oneOf('close', 'minimize'),
   'guard.sites': (value) => (Array.isArray(value) ? GuardMatch.normalizeList(value) : undefined),
