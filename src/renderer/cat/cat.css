@@ -1,0 +1,83 @@
+/* The cat window is transparent: only the cat and its desk are drawn. */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
+}
+
+#stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* The cat sits small in the bottom-right corner. The rest of the window is
+   transparent, click-through room for speech bubbles and the nap card. */
+#cat {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 108px;
+  height: 102px;
+  cursor: grab;
+}
+
+#cat.dragging {
+  cursor: grabbing;
+}
+
+#cat svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* --- idle life --------------------------------------------------------- */
+
+.cat-tail {
+  transform-origin: 140px 155px;
+  animation: tail-sway 4s ease-in-out infinite;
+}
+
+@keyframes tail-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-7deg);
+  }
+}
+
+.cat-body {
+  transform-origin: 100px 150px;
+  animation: breathe 3.6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.012, 1.025);
+  }
+}
+
+#cat.blink .cat-eyes-open {
+  visibility: hidden;
+}
+
+#cat.blink .cat-eyes-closed {
+  visibility: visible;
+}
