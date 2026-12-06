@@ -1,10 +1,14 @@
 // Entry point of the Electron main process: wires the cat window, the tray
 // menu and the IPC channels together.
-const { app, ipcMain, screen } = require('electron');
+const { app, ipcMain, screen, Notification } = require('electron');
 const { getStore } = require('./store');
 const catWindow = require('./cat-window');
 const tray = require('./tray');
 const keyboard = require('./keyboard-listener');
+const { FocusTimer } = require('./timer');
+const TimerMath = require('../shared/timer-math');
+
+let timer = null;
 
 const isDev = process.argv.includes('--dev');
 const isTest = Boolean(process.env.MEOW_TEST);
@@ -37,8 +41,50 @@ function startTypingBuddy() {
   });
 }
 
+function timerMenu() {
+  const state = timer.snapshot();
+  if (state.phase === 'idle') {
+    return [{ label: `Start focus (${state.focusMinutes} min)`, click: () => timer.start() }];
+  }
+  return [
+    state.paused
+      ? { label: 'Resume', click: () => timer.resume() }
+      : { label: 'Pause', click: () => timer.pause() },
+    { label: 'Stop session', click: () => timer.stop() },
+  ];
+}
+
+function notify(title, body) {
+  if (Notification.isSupported() && !isTest) {
+    new Notification({ title, body, silent: true }).show();
+  }
+}
+
+function setupTimer(store) {
+  timer = new FocusTimer(store);
+  let lastPhase = null;
+  let lastPaused = null;
+  timer.on('state', (state) => {
+    catWindow.sendToCat('timer:state', state);
+    tray.setTrayTitle(state.phase === 'idle' ? '' : TimerMath.formatClock(state.remainingMs));
+    // Rebuilding the menu every second is wasteful; only do it on changes.
+    if (state.phase !== lastPhase || state.paused !== lastPaused) {
+      lastPhase = state.phase;
+      lastPaused = state.paused;
+      tray.refreshTray();
+    }
+  });
+  timer.on('focus-complete', () => {
+    catWindow.sendToCat('timer:focus-complete');
+    notify('Focus session done', 'Nice work! Time to stretch your legs.');
+  });
+  timer.restore();
+}
+
 function menuTemplate() {
   return [
+    ...timerMenu(),
+    { type: 'separator' },
     {
       label: catWindow.isVisible() ? 'Hide cat' : 'Show cat',
       click: () => {
@@ -68,6 +114,11 @@ function registerIpc() {
     }
   });
   ipcMain.on('cat:context-menu', () => tray.popUpMenu(catWindow.getCatWindow()));
+
+  ipcMain.handle('timer:get-state', () => timer.snapshot());
+  ipcMain.on('timer:toggle', () => timer.toggle());
+  ipcMain.on('timer:stop', () => timer.stop());
+  ipcMain.on('timer:set-minutes', (_event, minutes) => timer.setFocusMinutes(minutes));
 }
 
 app.whenReady().then(() => {
@@ -76,6 +127,7 @@ app.whenReady().then(() => {
   if (process.platform === 'darwin' && app.dock) app.dock.hide();
 
   const store = getStore();
+  setupTimer(store);
   registerIpc();
   const win = catWindow.createCatWindow(store);
   if (isDev) win.webContents.openDevTools({ mode: 'detach' });
@@ -86,7 +138,10 @@ app.whenReady().then(() => {
   screen.on('display-removed', tray.refreshTray);
 });
 
-app.on('will-quit', () => keyboard.stop());
+app.on('will-quit', () => {
+  keyboard.stop();
+  if (timer) timer.persist();
+});
 
 app.on('second-instance', () => catWindow.setVisible(true));
 
