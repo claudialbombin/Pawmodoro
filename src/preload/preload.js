@@ -33,6 +33,11 @@ contextBridge.exposeInMainWorld('meow', {
     getCustom: () => ipcRenderer.invoke('sounds:get-custom'),
     clearCustom: () => ipcRenderer.invoke('sounds:clear-custom'),
   },
+  stats: {
+    get: () => ipcRenderer.invoke('stats:get'),
+    onUpdated: (callback) => ipcRenderer.on('stats:updated', (_event, summary) => callback(summary)),
+  },
+  appInfo: () => ipcRenderer.invoke('app:info'),
   settings: {
     get: () => ipcRenderer.invoke('settings:get'),
     set: (key, value) => ipcRenderer.invoke('settings:set', key, value),

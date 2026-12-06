@@ -12,6 +12,7 @@ const { FocusGuard } = require('./focus-guard');
 const { openSettings } = require('./settings-window');
 const { registerSettingsIpc, broadcast } = require('./settings-ipc');
 const customSound = require('./custom-sound');
+const Stats = require('./stats');
 
 let timer = null;
 let guard = null;
@@ -97,7 +98,8 @@ function setupTimer(store) {
       tray.refreshTray();
     }
   });
-  timer.on('focus-complete', () => {
+  timer.on('focus-complete', ({ durationMs }) => {
+    recordSession(store, durationMs);
     catWindow.sendToCat('timer:focus-complete');
     const { enabled, minutes } = timer.breakSettings();
     notify(
@@ -110,6 +112,38 @@ function setupTimer(store) {
     notify('Break is over', 'Ready for another round when you are.');
   });
   timer.restore();
+}
+
+function statsSummary() {
+  const store = getStore();
+  return Stats.summary(store.get('stats.days'), store.get('goals.dailySessions'));
+}
+
+function recordSession(store, durationMs) {
+  const days = Stats.recordFocus(store.get('stats.days'), Stats.dateKey(), durationMs / 60000);
+  store.set('stats.days', days);
+  const summary = statsSummary();
+  catWindow.sendToCat('stats:updated', summary);
+  broadcast(store);
+}
+
+function applyLaunchAtLogin(enabled) {
+  // Linux has no standard API for this; the option is hidden there.
+  if (process.platform === 'linux') return;
+  app.setLoginItemSettings({ openAtLogin: enabled, openAsHidden: true });
+}
+
+// Side effects for settings changed from the settings window.
+function onSettingChanged(key, value) {
+  if (key.startsWith('guard.')) guard.update(timer.snapshot());
+  if (key === 'typing.enabled') {
+    if (value) startTypingBuddy();
+    else keyboard.stop();
+  }
+  if (key === 'timer.focusMinutes') timer.setFocusMinutes(value);
+  if (key === 'window.visible') catWindow.setVisible(value);
+  if (key === 'app.launchAtLogin') applyLaunchAtLogin(value);
+  tray.refreshTray();
 }
 
 function setupGuard(store) {
@@ -172,7 +206,8 @@ function menuTemplate() {
     { label: 'Focus guard', submenu: guardMenu() },
     { label: 'Move to display', submenu: displayMenu() },
     { type: 'separator' },
-    { label: 'Settings…', click: () => openSettings() },
+    { label: 'Stats…', click: () => openSettings('stats') },
+    { label: 'Settings…', click: () => openSettings('general') },
     { type: 'separator' },
     { label: 'Quit Pawmodoro', role: 'quit' },
   ];
@@ -206,11 +241,10 @@ app.whenReady().then(() => {
   setupTimer(store);
   registerIpc();
   registerSettingsIpc(store, {
-    onChange: (key) => {
-      if (key.startsWith('guard.')) guard.update(timer.snapshot());
-      tray.refreshTray();
-    },
+    onChange: onSettingChanged,
     extraHandlers: {
+      'stats:get': () => statsSummary(),
+      'app:info': () => ({ version: app.getVersion(), platform: process.platform }),
       'guard:status': () => guard.status(),
       'sounds:choose-custom': async (event) => {
         const result = await customSound.chooseCustomSound(store, event);

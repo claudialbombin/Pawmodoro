@@ -157,6 +157,9 @@
       brand.innerHTML = window.Pawmodoro.CatArt.renderCat(coat, { desk: false });
     }
     open(location.hash.slice(1));
+    window.meow.appInfo().then((info) => {
+      document.getElementById('version').textContent = `Version ${info.version}`;
+    });
     window.meow.settings.onChanged((next) => {
       settings = next;
       refresh();
