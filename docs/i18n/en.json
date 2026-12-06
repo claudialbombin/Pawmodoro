@@ -1,0 +1,144 @@
+{
+  "coatNames": {
+    "black": "Black",
+    "calico": "Calico",
+    "ginger": "Ginger",
+    "grey-tabby": "Grey tabby",
+    "longhair": "Fluffy longhair",
+    "russian-blue": "Russian Blue",
+    "siamese": "Siamese",
+    "tortoiseshell": "Tortoiseshell",
+    "tuxedo": "Tuxedo",
+    "white": "White"
+  },
+  "coats": {
+    "lead": "Every coat is drawn from scratch: from a sleek black cat to a cloud-soft longhair, plus a golden retriever, a black Labrador, a dalmatian, a corgi and a dachshund. Dress yours up with a hat, a pair of glasses or something nice around the neck.",
+    "tagGlasses": "🕶️ Glasses",
+    "tagHats": "🎩 Hats",
+    "tagNeck": "🎀 Collars & bows",
+    "title": "Ten cats, five dogs, <em>one very good buddy</em>"
+  },
+  "demo": {
+    "done": "Done! Nap time 💤",
+    "hello": "Hello! 👋",
+    "hintClock": "⏰ click the clock",
+    "hintPet": "🤚 hold to pet",
+    "hintType": "⌨️ type below",
+    "inputLabel": "Type here to play with the cat",
+    "paused": "Paused ⏸",
+    "placeholder": "Type anything here and watch the paws go…",
+    "purr": "Purrrr… ♥",
+    "started": "Let's focus! 🐾"
+  },
+  "download": {
+    "all": "All releases and checksums →",
+    "appimage": "Any Linux",
+    "deb": "Debian / Ubuntu",
+    "lead": "No trial, no licence key, no account. Pawmodoro is an open-source project, and every feature is included.",
+    "mac": "macOS · Intel & Apple silicon",
+    "note": "The apps aren't signed with a paid certificate, so on first launch macOS may ask you to confirm (right-click → Open) and Windows SmartScreen may show \"More info → Run anyway\".",
+    "title": "Free — <em>download for your OS</em>",
+    "windows": "Windows 10 / 11"
+  },
+  "faq": {
+    "a1": "Yes. There is no paid tier, no trial and no ads. The source code is on GitHub under the MIT licence.",
+    "a10": "Yes. The cat remembers which screen it was on and floats above other windows, including full-screen apps on macOS.",
+    "a11": "That warning appears for apps without a paid code-signing certificate. Click \"More info\" and then \"Run anyway\". You can also build it yourself from the source.",
+    "a12": "Everything stays on your computer: settings and stats live in a local file. No account, no analytics, no network requests. This website doesn't use cookies either — it only remembers your language choice in your own browser.",
+    "a2": "No. The app only learns that a key was pressed so the paws can move. Letters, words and passwords are never read, stored or sent.",
+    "a3": "Accessibility access lets the cat notice key presses in other apps. Automation access lets the focus guard close distracting browser tabs. Both are optional: without them the cat still works, just with fewer tricks.",
+    "a4": "Click the clock on the desk to start or pause. Before starting, drag up or down or scroll over it to set the length. When the session ends, a break begins automatically (you can turn that off).",
+    "a5": "During a session it checks window and tab titles against your list every few seconds. Gentle mode only reminds you; strict mode closes or minimizes the match. It can't see page content. On macOS it also checks browser tab addresses; on Windows and Linux a site that doesn't show its name in the title won't be caught.",
+    "a6": "On macOS it can close single tabs in Safari, Chrome, Brave, Edge, Arc, Vivaldi and Opera. On Windows it works with any browser whose window title shows the page. On Linux it needs an X11 session with wmctrl (and xdotool for single tabs); Wayland doesn't allow it.",
+    "a7": "It's designed to sit quietly: the cat is a small vector drawing, the timer ticks a few times a second, and nothing runs in the background when you're not in a session.",
+    "a8": "Pick Classic, Deep, Crisp or Soft, or load your own short audio clip. Sounds are off until you turn them on, and there's a volume slider.",
+    "a9": "Drag it anywhere. Use the tray / menu bar icon (or right-click the cat) to hide it, show it again or send it to another monitor.",
+    "q1": "Is it really free?",
+    "q10": "Does it work with several monitors and full-screen apps?",
+    "q11": "Windows says the app is from an unknown publisher. Is that OK?",
+    "q12": "What about privacy?",
+    "q2": "Does it read what I type?",
+    "q3": "Why does macOS ask for permissions?",
+    "q4": "How does the focus timer work?",
+    "q5": "What exactly does the focus guard do?",
+    "q6": "Which browsers does the focus guard support?",
+    "q7": "Does it slow my computer down?",
+    "q8": "Can I change keyboard sounds?",
+    "q9": "How do I move or hide the cat?",
+    "title": "Questions, <em>answered</em>"
+  },
+  "features": {
+    "chipCoats": "🎨 Cats & dogs",
+    "chipGuard": "🛡️ Focus guard",
+    "chipNap": "💤 Nap breaks",
+    "chipPet": "🤚 Petting",
+    "chipStats": "📊 Stats & settings",
+    "chipTimer": "⏰ Focus timer",
+    "chipTyping": "⌨️ Typing buddy",
+    "coatsText": "Black, ginger, grey tabby, tuxedo, white, Siamese, Russian Blue, calico, tortoiseshell and fluffy longhair cats, plus a golden retriever, black Labrador, dalmatian, corgi and dachshund. Swap any time — nobody minds.",
+    "coatsTitle": "Ten cats, five dogs",
+    "guardNote": "It works by matching window and tab titles, so it is a friendly nudge, not a lock.",
+    "guardText": "Make a list of what tempts you. During a session, if a matching tab or window shows up, your cat shakes its head — and in strict mode, closes or minimizes it for you.",
+    "guardTitle": "Focus guard",
+    "lead": "Seven small things that add up to calmer, more focused days.",
+    "napText": "When a session ends your cat curls up in its basket and suggests a way to rest: a stretch, a glass of water, a look out of the window. Prefer it quieter? Let the break tick by in the corner instead.",
+    "napTitle": "Nap breaks",
+    "petText": "Press and hold on your cat. Its eyes close, it starts to purr and little hearts float up. Highly recommended between tricky emails.",
+    "petTitle": "Petting",
+    "statsText": "Keep a streak going, glance at your last seven days and set a daily goal. Tune the timer, breaks, sounds (four keyboard sets, or your own clip) and the focus guard.",
+    "statsTitle": "Stats & settings",
+    "timerText": "Click the little clock on the desk to start a session. Drag it up or down, or scroll over it, to pick anything from 1 to 120 minutes. Click again to pause.",
+    "timerTitle": "Focus timer",
+    "title": "What your cat <em>can do</em>",
+    "typingText": "Every key you press, your cat presses too — left paw, right paw, like a tiny co-worker. It only notices that a key went down; what you type is never read or saved.",
+    "typingTitle": "Typing buddy"
+  },
+  "footer": {
+    "made": "Made by",
+    "privacy": "Privacy",
+    "small": "© 2026 Pawmodoro contributors · MIT licence · Made with love for cats and calm desks.",
+    "title": "Less scrolling, <em>more purring.</em>"
+  },
+  "hero": {
+    "downloadLinux": "Download for Linux",
+    "downloadMac": "Download for macOS",
+    "downloadWindows": "Download for Windows",
+    "eyebrow": "Free for macOS, Windows & Linux",
+    "lead": "Pawmodoro is a little cat (or dog) that lives in the corner of your screen. It taps along while you type, keeps time while you work, shoos away distractions and curls up for a nap when it's break time.",
+    "note": "No account. No subscription. No paywall. Just a cat (or a dog).",
+    "title": "A tiny cat for your desk.<br /><em>A big help for your focus.</em>"
+  },
+  "how": {
+    "step1Text": "Grab the installer for your system. It's free, forever.",
+    "step1Title": "Download",
+    "step2Text": "Choose a coat, add a hat if you like, and drag it anywhere on screen.",
+    "step2Title": "Pick a cat",
+    "step3Text": "Start a session and get to work. Your cat has got your back.",
+    "step3Title": "Click the clock",
+    "title": "Up and running <em>in a minute</em>"
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "nav": {
+    "coats": "Coats",
+    "download": "Download free",
+    "faq": "FAQ",
+    "features": "Features",
+    "github": "GitHub",
+    "skip": "Skip to content"
+  },
+  "preview": {
+    "goal": "today's goal",
+    "guardBubble": "Not now — back to it! 🐾",
+    "napBubble": "Time to stretch your legs",
+    "streak": "day streak",
+    "tabInbox": "✉️ Inbox",
+    "tabReport": "📄 Report draft",
+    "timerCaption": "Drag or scroll to set · click to start",
+    "week": "this week"
+  },
+  "strip": {
+    "title": "Pick your buddy"
+  }
+}
