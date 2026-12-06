@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: data:"
+    />
+    <title>Pawmodoro Settings</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div id="brand-cat" aria-hidden="true"></div>
+        <span>Pawmodoro</span>
+      </div>
+      <nav id="tabs" aria-label="Settings sections"></nav>
+      <p class="sidebar-foot">Free &amp; open source · works offline</p>
+    </aside>
+    <main id="panel" tabindex="-1"></main>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="../../shared/cat-art.js"></script>
+    <script src="../../shared/guard-match.js"></script>
+    <script src="settings.js"></script>
+    <script src="guard-tab.js"></script>
+  </body>
+</html>
