@@ -12,9 +12,23 @@
   <body>
     <main id="stage">
       <div id="cat" data-hit></div>
+      <button id="clock" type="button" data-hit aria-label="Focus timer">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path class="clock-bell" d="M8 14 A8 8 0 0 1 18 7 Z" />
+          <path class="clock-bell" d="M40 14 A8 8 0 0 0 30 7 Z" />
+          <path class="clock-leg" d="M14 41 L11 46 M34 41 L37 46" />
+          <circle class="clock-body" cx="24" cy="26" r="20" />
+          <circle class="clock-ring" cx="24" cy="26" r="17" />
+          <circle class="clock-ring-progress" cx="24" cy="26" r="17" transform="rotate(-90 24 26)" />
+        </svg>
+        <span class="clock-minutes">25</span>
+      </button>
+      <div id="clock-bubble" class="bubble" role="status"></div>
     </main>
     <script src="../../shared/cat-art.js"></script>
+    <script src="../../shared/timer-math.js"></script>
     <script src="cat.js"></script>
     <script src="paws.js"></script>
+    <script src="timer-dial.js"></script>
   </body>
 </html>

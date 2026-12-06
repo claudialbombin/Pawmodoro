@@ -11,6 +11,9 @@ const defaults = {
   typing: {
     enabled: true,
   },
+  timer: {
+    focusMinutes: 25,
+  },
 };
 
 let store = null;

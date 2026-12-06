@@ -13,4 +13,12 @@ contextBridge.exposeInMainWorld('meow', {
   // Fires once per key press anywhere on the system. No key information is
   // passed along, only the fact that a key went down.
   onKeyTap: (callback) => ipcRenderer.on('cat:key-tap', () => callback()),
+  timer: {
+    getState: () => ipcRenderer.invoke('timer:get-state'),
+    toggle: () => ipcRenderer.send('timer:toggle'),
+    stop: () => ipcRenderer.send('timer:stop'),
+    setMinutes: (minutes) => ipcRenderer.send('timer:set-minutes', minutes),
+    onState: (callback) => ipcRenderer.on('timer:state', (_event, state) => callback(state)),
+    onFocusComplete: (callback) => ipcRenderer.on('timer:focus-complete', () => callback()),
+  },
 });
