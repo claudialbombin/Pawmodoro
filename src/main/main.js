@@ -7,8 +7,12 @@ const tray = require('./tray');
 const keyboard = require('./keyboard-listener');
 const { FocusTimer } = require('./timer');
 const TimerMath = require('../shared/timer-math');
+const { FocusGuard } = require('./focus-guard');
+const { openSettings } = require('./settings-window');
+const { registerSettingsIpc } = require('./settings-ipc');
 
 let timer = null;
+let guard = null;
 
 const isDev = process.argv.includes('--dev');
 const isTest = Boolean(process.env.MEOW_TEST);
@@ -66,6 +70,7 @@ function setupTimer(store) {
   let lastPaused = null;
   timer.on('state', (state) => {
     catWindow.sendToCat('timer:state', state);
+    if (guard) guard.update(state);
     tray.setTrayTitle(state.phase === 'idle' ? '' : TimerMath.formatClock(state.remainingMs));
     // Rebuilding the menu every second is wasteful; only do it on changes.
     if (state.phase !== lastPhase || state.paused !== lastPaused) {
@@ -79,6 +84,46 @@ function setupTimer(store) {
     notify('Focus session done', 'Nice work! Time to stretch your legs.');
   });
   timer.restore();
+}
+
+function setupGuard(store) {
+  guard = new FocusGuard(store);
+  guard.on('warned', ({ site }) => {
+    catWindow.sendToCat('guard:warned', { site });
+    notify('Focus guard', `${site} can wait until your session ends.`);
+  });
+  guard.on('blocked', ({ site, action }) => {
+    catWindow.sendToCat('guard:blocked', { site, action });
+  });
+  guard.on('error', () => {
+    notify(
+      'Focus guard needs permission',
+      'Allow Pawmodoro to control your computer and browsers in your system settings.'
+    );
+  });
+}
+
+function setGuardMode(mode) {
+  getStore().set('guard.mode', mode);
+  guard.update(timer.snapshot());
+  tray.refreshTray();
+}
+
+function guardMenu() {
+  const mode = getStore().get('guard.mode');
+  const option = (value, label) => ({
+    label,
+    type: 'radio',
+    checked: mode === value,
+    click: () => setGuardMode(value),
+  });
+  return [
+    option('off', 'Off'),
+    option('gentle', 'Gentle (just remind me)'),
+    option('strict', 'Strict (close distractions)'),
+    { type: 'separator' },
+    { label: 'Edit distraction list…', click: () => openSettings('guard') },
+  ];
 }
 
 function menuTemplate() {
@@ -98,7 +143,10 @@ function menuTemplate() {
       checked: getStore().get('typing.enabled'),
       click: (item) => setTypingBuddy(item.checked),
     },
+    { label: 'Focus guard', submenu: guardMenu() },
     { label: 'Move to display', submenu: displayMenu() },
+    { type: 'separator' },
+    { label: 'Settings…', click: () => openSettings() },
     { type: 'separator' },
     { label: 'Quit Pawmodoro', role: 'quit' },
   ];
@@ -127,8 +175,18 @@ app.whenReady().then(() => {
   if (process.platform === 'darwin' && app.dock) app.dock.hide();
 
   const store = getStore();
+  setupGuard(store);
   setupTimer(store);
   registerIpc();
+  registerSettingsIpc(store, {
+    onChange: (key) => {
+      if (key.startsWith('guard.')) guard.update(timer.snapshot());
+      tray.refreshTray();
+    },
+    extraHandlers: {
+      'guard:status': () => guard.status(),
+    },
+  });
   const win = catWindow.createCatWindow(store);
   if (isDev) win.webContents.openDevTools({ mode: 'detach' });
   tray.createTray(menuTemplate);
