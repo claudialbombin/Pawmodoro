@@ -1,5 +1,6 @@
 appId: io.github.pawmodoro
 productName: Pawmodoro
+copyright: Copyright © 2026 Pawmodoro contributors
 directories:
   output: dist
   buildResources: build
@@ -8,3 +9,74 @@ files:
   - assets/**/*
   - package.json
   - '!**/*.map'
+  # Locally compiled copies of native modules; the bundled N-API prebuilds
+  # for every OS and CPU are used instead.
+  - '!node_modules/uiohook-napi/build/**'
+# uiohook-napi ships N-API prebuilds for every target, so nothing needs to be
+# recompiled per Electron version or architecture.
+npmRebuild: false
+# Version-free file names, so "latest release" download links never change.
+artifactName: ${productName}-${os}-${arch}.${ext}
+
+mac:
+  category: public.app-category.productivity
+  icon: build/icon.png
+  # Ad-hoc signature: no paid developer certificate needed, and Apple silicon
+  # Macs refuse to run completely unsigned apps.
+  identity: '-'
+  hardenedRuntime: false
+  # One universal app for Intel and Apple silicon: macOS picks the right
+  # half of every binary at launch, so there is a single download.
+  target:
+    - target: dmg
+      arch: [universal]
+    - target: zip
+      arch: [universal]
+  # uiohook-napi already ships separate darwin-x64 and darwin-arm64 prebuilds;
+  # keep both as they are instead of trying to merge them.
+  x64ArchFiles: '**/node_modules/uiohook-napi/prebuilds/darwin-*/**'
+  artifactName: ${productName}-mac.${ext}
+  extendInfo:
+    # Menu-bar app: no Dock icon.
+    LSUIElement: true
+    NSAppleEventsUsageDescription: Pawmodoro uses browser control to close distracting tabs during focus sessions, only if you turn the focus guard on.
+dmg:
+  title: Pawmodoro
+
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Pawmodoro
+  artifactName: ${productName}-windows-setup-${arch}.${ext}
+
+linux:
+  icon: build/icons
+  category: Utility
+  synopsis: A cat companion that keeps you focused
+  description: Pawmodoro is a free desktop cat that taps along while you type, runs a focus timer, nudges you away from distractions and naps with you on breaks.
+  maintainer: Pawmodoro contributors <123896243+claudialbombin@users.noreply.github.com>
+  target:
+    - target: deb
+      arch: [x64]
+    - target: AppImage
+      arch: [x64]
+deb:
+  artifactName: ${productName}-linux-amd64.${ext}
+  depends:
+    - libnotify4
+    - libxtst6
+    - libnss3
+  recommends:
+    - wmctrl
+    - xdotool
+appImage:
+  artifactName: ${productName}-linux-x86_64.${ext}
+
+publish: null
