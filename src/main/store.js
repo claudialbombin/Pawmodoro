@@ -12,6 +12,14 @@ const defaults = {
   typing: {
     enabled: true,
   },
+  cat: {
+    coat: 'ginger',
+    accessories: {
+      hat: 'none',
+      glasses: 'none',
+      neck: 'none',
+    },
+  },
   timer: {
     focusMinutes: 25,
   },
