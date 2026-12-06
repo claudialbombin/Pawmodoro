@@ -8,12 +8,19 @@ const { ACCESSORY_OPTIONS } = require('../shared/cat-art');
 const accessoryIds = (slot) => ACCESSORY_OPTIONS[slot].map((option) => option.id);
 
 const oneOf = (...allowed) => (value) => (allowed.includes(value) ? value : undefined);
+const bool = (value) => (typeof value === 'boolean' ? value : undefined);
+const numberIn = (min, max) => (value) =>
+  typeof value === 'number' && Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : undefined;
 
 const VALIDATORS = {
   'cat.coat': oneOf(...COATS.map((coat) => coat.id)),
   'cat.accessories.hat': oneOf(...accessoryIds('hat')),
   'cat.accessories.glasses': oneOf(...accessoryIds('glasses')),
   'cat.accessories.neck': oneOf(...accessoryIds('neck')),
+  'sounds.enabled': bool,
+  'sounds.set': oneOf('classic', 'deep', 'crisp', 'soft', 'custom'),
+  'sounds.volume': numberIn(0, 1),
+  'sounds.purr': bool,
   'guard.mode': oneOf('off', 'gentle', 'strict'),
   'guard.action': oneOf('close', 'minimize'),
   'guard.sites': (value) => (Array.isArray(value) ? GuardMatch.normalizeList(value) : undefined),
