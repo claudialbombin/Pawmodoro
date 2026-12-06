@@ -441,3 +441,68 @@ body.napping #clock {
   right: 106px;
   bottom: 0;
 }
+
+/* --- petting ------------------------------------------------------------------- */
+
+#cat.purring .cat-eyes-open {
+  visibility: hidden;
+}
+
+#cat.purring .cat-eyes-closed {
+  visibility: visible;
+}
+
+#cat.purring .cat-blush {
+  opacity: 0.85;
+}
+
+#cat.purring .cat-head {
+  animation: purr-tilt 1.6s ease-in-out infinite;
+}
+
+#cat.purring .cat-body,
+#cat.purring .nap-body {
+  animation: purr-rumble 0.12s linear infinite;
+}
+
+@keyframes purr-tilt {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes purr-rumble {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(0.4px, -0.4px);
+  }
+}
+
+.heart {
+  position: absolute;
+  color: #ff6f91;
+  text-shadow: 0 1px 0 #fff;
+  pointer-events: none;
+  animation: heart-float 1.3s ease-out forwards;
+}
+
+@keyframes heart-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), -70px) scale(1.15);
+  }
+}
