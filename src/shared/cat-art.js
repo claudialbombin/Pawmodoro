@@ -225,5 +225,89 @@
 </svg>`;
   }
 
-  return { DEFAULT_COAT, renderCat };
+
+  // ---------------------------------------------------------------------------
+  // Nap pose: curled up in a basket, used for breaks.
+  // ---------------------------------------------------------------------------
+  function sleepPattern(coat) {
+    const s = coat.stripe;
+    switch (coat.pattern) {
+      case 'tabby':
+        return `
+          <g stroke="${s}" stroke-width="5" stroke-linecap="round" fill="none">
+            <path d="M104 102 C108 110 108 118 104 124" /><path d="M122 100 C127 108 127 118 123 125" />
+            <path d="M140 104 C145 111 145 120 141 127" />
+          </g>`;
+      case 'calico':
+        return `
+          <path d="M100 98 C116 90 136 96 134 110 C124 120 104 116 98 110 Z" fill="${coat.patchA}" />
+          <path d="M140 108 C150 104 160 112 156 124 C148 128 140 122 138 116 Z" fill="${coat.patchB}" />`;
+      case 'tortie':
+        return `
+          <path d="M98 100 C112 92 130 98 126 112 C116 118 102 114 96 110 Z" fill="${s}" />
+          <path d="M136 104 C150 100 160 114 152 124 C142 124 136 116 134 110 Z" fill="${coat.patchB || s}" />`;
+      default:
+        return '';
+    }
+  }
+
+  function renderSleepingCat(coatInput) {
+    const coat = Object.assign({}, DEFAULT_COAT, coatInput || {});
+    const o = coat.outline;
+    const bodyClip = nextId('nap-body');
+    const accent = coat.pattern === 'points' ? coat.stripe : coat.base;
+    const faceMask =
+      coat.pattern === 'points'
+        ? `<ellipse cx="66" cy="126" rx="16" ry="12" fill="${coat.stripe}" opacity="0.9" />`
+        : '';
+    const bib =
+      coat.pattern === 'tuxedo' || coat.pattern === 'calico'
+        ? `<ellipse cx="68" cy="132" rx="14" ry="8" fill="${coat.belly}" />`
+        : '';
+
+    return `
+<svg class="cat-art cat-napping" viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg" data-coat="${coat.id}">
+  <defs>
+    <clipPath id="${bodyClip}"><ellipse cx="112" cy="120" rx="58" ry="32" /></clipPath>
+  </defs>
+  <g class="basket-back">
+    <ellipse cx="100" cy="128" rx="78" ry="16" fill="#f3d7b0" stroke="#8b5a2b" stroke-width="2.5" />
+    <ellipse cx="100" cy="128" rx="68" ry="10" fill="#ffd1dc" />
+  </g>
+  <g class="nap-body">
+    <ellipse cx="112" cy="120" rx="58" ry="32" fill="${coat.base}" stroke="${o}" stroke-width="2.5" />
+    <g clip-path="url(#${bodyClip})">${sleepPattern(coat)}</g>
+  </g>
+  <g class="basket-front">
+    <path d="M22 130 C24 178 176 178 178 130 C150 146 50 146 22 130 Z" fill="#d9a56b" stroke="#8b5a2b" stroke-width="2.5" stroke-linejoin="round" />
+    <g stroke="#b27a43" stroke-width="2" fill="none" opacity="0.8" stroke-linecap="round">
+      <path d="M32 148 C70 158 130 158 168 148" /><path d="M48 160 C80 166 120 166 152 160" />
+      <path d="M58 143 L58 161" /><path d="M82 145 L82 165" /><path d="M118 145 L118 165" /><path d="M142 143 L142 161" />
+    </g>
+  </g>
+  <path class="nap-tail" d="M166 124 C178 146 122 150 76 140 C72 134 78 131 84 132 C118 140 154 138 158 126 Z"
+    fill="${accent}" stroke="${o}" stroke-width="2.5" stroke-linejoin="round" />
+  <g class="nap-head">
+    <path d="M44 110 L40 82 L64 100 Z" fill="${coat.base}" stroke="${o}" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M80 100 L92 78 L96 108 Z" fill="${coat.base}" stroke="${o}" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M47 104 L45 89 L58 100 Z" fill="${earInner(coat)}" />
+    <path d="M84 100 L91 86 L92 104 Z" fill="${earInner(coat)}" />
+    <ellipse cx="68" cy="122" rx="32" ry="25" fill="${coat.base}" stroke="${o}" stroke-width="2.5" />
+    ${faceMask}
+    ${bib}
+    <g fill="none" stroke="${o}" stroke-width="2.5" stroke-linecap="round">
+      <path d="M52 120 Q58 125 64 120" /><path d="M74 120 Q80 125 86 120" />
+    </g>
+    <path d="M66 128 L72 128 L69 131.5 Z" fill="${coat.nose}" />
+    <g fill="#ff9fb2" opacity="0.45"><ellipse cx="50" cy="129" rx="5" ry="3" /><ellipse cx="88" cy="129" rx="5" ry="3" /></g>
+  </g>
+  <g class="nap-zzz" fill="#8f7bd6" font-family="ui-rounded, system-ui, sans-serif" font-weight="800">
+    <text class="z1" x="96" y="80" font-size="14">z</text>
+    <text class="z2" x="108" y="66" font-size="18">z</text>
+    <text class="z3" x="122" y="48" font-size="22">Z</text>
+  </g>
+</svg>`;
+  }
+
+  return { DEFAULT_COAT, renderCat, renderSleepingCat };
 });
