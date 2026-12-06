@@ -23,8 +23,12 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "node --test \"tests/**/*.test.js\"",
-    "build": "electron-builder --dir",
-    "postinstall": "electron-builder install-app-deps"
+    "build": "electron-builder",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
+    "pack": "electron-builder --dir",
+    "icons": "electron tools/render-icons.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
