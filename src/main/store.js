@@ -8,6 +8,9 @@ const defaults = {
     displayId: null,
     visible: true,
   },
+  typing: {
+    enabled: true,
+  },
 };
 
 let store = null;
