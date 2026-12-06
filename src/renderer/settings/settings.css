@@ -440,3 +440,52 @@ select:focus-visible {
   width: 72px;
   height: 64px;
 }
+
+/* --- sounds ---------------------------------------------------------------------- */
+
+input[type='range'] {
+  width: 200px;
+  accent-color: var(--accent);
+}
+
+.sound-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.sound-option {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #faf8ff;
+}
+
+.sound-option.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.sound-option small {
+  color: var(--muted);
+  min-height: 34px;
+}
+
+.sound-option.custom {
+  border-style: dashed;
+}
+
+.sound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.sound-actions .link {
+  margin: 0;
+}
