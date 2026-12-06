@@ -489,3 +489,105 @@ input[type='range'] {
 .sound-actions .link {
   margin: 0;
 }
+
+/* --- general ----------------------------------------------------------------------- */
+
+.number-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.number-field input {
+  width: 72px;
+  text-align: right;
+}
+
+/* --- stats ---------------------------------------------------------------------------- */
+
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.stat-icon {
+  font-size: 20px;
+}
+
+.stat-tile strong {
+  font-size: 22px;
+}
+
+.stat-tile small {
+  color: var(--muted);
+}
+
+.goal-bar {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+
+.goal-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--pink));
+  transition: width 400ms ease;
+}
+
+.week-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  height: 170px;
+  align-items: end;
+}
+
+.week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 100%;
+}
+
+.week-bar {
+  width: 70%;
+  min-height: 4px;
+  border-radius: 8px 8px 4px 4px;
+  background: #d8ccf7;
+}
+
+.week-day.today .week-bar {
+  background: var(--accent);
+}
+
+.week-value {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.week-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.week-day.today .week-label {
+  color: var(--ink);
+  font-weight: 700;
+}
