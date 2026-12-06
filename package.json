@@ -1,0 +1,40 @@
+{
+  "name": "pawmodoro",
+  "productName": "Pawmodoro",
+  "version": "0.1.0",
+  "description": "A free little cat that sits on your desktop, taps along while you type and keeps you focused.",
+  "main": "src/main/main.js",
+  "author": {
+    "name": "Pawmodoro contributors",
+    "email": "123896243+claudialbombin@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "homepage": "https://claudialbombin.github.io/Pawmodoro/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/claudialbombin/Pawmodoro.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "electron . --dev",
+    "start": "electron .",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "build": "electron-builder --dir",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0"
+  }
+}
