@@ -1099,3 +1099,32 @@ a.chip:hover {
     scroll-behavior: auto !important;
   }
 }
+
+/* --- language toggle ------------------------------------------------------------------ */
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.lang-toggle button {
+  padding: 4px 9px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 800 13px var(--font);
+  cursor: pointer;
+}
+
+.lang-toggle button[aria-pressed='true'] {
+  background: var(--accent);
+  color: #fff;
+}
