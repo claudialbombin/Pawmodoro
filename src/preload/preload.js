@@ -28,6 +28,11 @@ contextBridge.exposeInMainWorld('meow', {
     onWarned: (callback) => ipcRenderer.on('guard:warned', (_event, info) => callback(info)),
     onBlocked: (callback) => ipcRenderer.on('guard:blocked', (_event, info) => callback(info)),
   },
+  sounds: {
+    chooseCustom: () => ipcRenderer.invoke('sounds:choose-custom'),
+    getCustom: () => ipcRenderer.invoke('sounds:get-custom'),
+    clearCustom: () => ipcRenderer.invoke('sounds:clear-custom'),
+  },
   settings: {
     get: () => ipcRenderer.invoke('settings:get'),
     set: (key, value) => ipcRenderer.invoke('settings:set', key, value),
