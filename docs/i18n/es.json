@@ -1,0 +1,144 @@
+{
+  "coatNames": {
+    "black": "Negro",
+    "calico": "Calicó",
+    "ginger": "Naranja",
+    "grey-tabby": "Atigrado gris",
+    "longhair": "Pelo largo esponjoso",
+    "russian-blue": "Azul ruso",
+    "siamese": "Siamés",
+    "tortoiseshell": "Carey",
+    "tuxedo": "Esmoquin",
+    "white": "Blanco"
+  },
+  "coats": {
+    "lead": "Cada pelaje está dibujado desde cero: desde un gato negro elegante hasta un pelo largo suave como una nube, y además un golden retriever, un labrador negro, un dálmata, un corgi y un teckel. Ponle un gorro, unas gafas o algo bonito al cuello.",
+    "tagGlasses": "🕶️ Gafas",
+    "tagHats": "🎩 Gorros",
+    "tagNeck": "🎀 Collares y lazos",
+    "title": "Diez gatos, cinco perros, <em>un compañero estupendo</em>"
+  },
+  "demo": {
+    "done": "¡Hecho! Hora de la siesta 💤",
+    "hello": "¡Hola! 👋",
+    "hintClock": "⏰ pulsa el reloj",
+    "hintPet": "🤚 mantén pulsado para acariciar",
+    "hintType": "⌨️ escribe abajo",
+    "inputLabel": "Escribe aquí para jugar con el gato",
+    "paused": "En pausa ⏸",
+    "placeholder": "Escribe lo que quieras y mira cómo se mueven las patitas…",
+    "purr": "Rrrrrr… ♥",
+    "started": "¡A concentrarse! 🐾"
+  },
+  "download": {
+    "all": "Todas las versiones y sumas de verificación →",
+    "appimage": "Cualquier Linux",
+    "deb": "Debian / Ubuntu",
+    "lead": "Sin prueba, sin clave de licencia y sin cuenta. Pawmodoro es un proyecto de código abierto e incluye todas las funciones.",
+    "mac": "macOS · Intel y Apple silicon",
+    "note": "Las apps no están firmadas con un certificado de pago, así que la primera vez macOS puede pedirte que confirmes (clic derecho → Abrir) y SmartScreen de Windows puede mostrar «Más información → Ejecutar de todas formas».",
+    "title": "Gratis — <em>descárgalo para tu sistema</em>",
+    "windows": "Windows 10 / 11"
+  },
+  "faq": {
+    "a1": "Sí. No hay versión de pago, ni periodo de prueba, ni anuncios. El código fuente está en GitHub con licencia MIT.",
+    "a10": "Sí. El gato recuerda en qué pantalla estaba y flota por encima de las demás ventanas, incluidas las apps a pantalla completa en macOS.",
+    "a11": "Ese aviso aparece con las apps que no tienen un certificado de firma de pago. Pulsa «Más información» y luego «Ejecutar de todas formas». También puedes compilarla tú mismo desde el código fuente.",
+    "a12": "Todo se queda en tu ordenador: los ajustes y las estadísticas se guardan en un archivo local. Sin cuenta, sin analíticas y sin peticiones de red. Esta web tampoco usa cookies; solo recuerda el idioma que elijas en tu propio navegador.",
+    "a2": "No. La app solo sabe que se ha pulsado una tecla para mover las patitas. Las letras, palabras y contraseñas nunca se leen, se guardan ni se envían.",
+    "a3": "El acceso de Accesibilidad permite al gato notar las pulsaciones en otras apps. El acceso de Automatización permite al guardián de concentración cerrar pestañas que distraen. Ambos son opcionales: sin ellos el gato sigue funcionando, solo que con menos trucos.",
+    "a4": "Pulsa el reloj del escritorio para empezar o pausar. Antes de empezar, arrastra arriba o abajo o usa la rueda sobre él para elegir la duración. Cuando termina la sesión, empieza un descanso automáticamente (puedes desactivarlo).",
+    "a5": "Durante una sesión compara cada pocos segundos los títulos de ventanas y pestañas con tu lista. El modo suave solo te lo recuerda; el modo estricto cierra o minimiza lo que coincida. No puede ver el contenido de las páginas. En macOS también revisa la dirección de las pestañas del navegador; en Windows y Linux, una web que no muestre su nombre en el título no se detectará.",
+    "a6": "En macOS puede cerrar pestañas sueltas en Safari, Chrome, Brave, Edge, Arc, Vivaldi y Opera. En Windows funciona con cualquier navegador cuyo título de ventana muestre la página. En Linux necesita una sesión X11 con wmctrl (y xdotool para pestañas sueltas); Wayland no lo permite.",
+    "a7": "Está pensado para pasar desapercibido: el gato es un pequeño dibujo vectorial, el temporizador se actualiza unas pocas veces por segundo y no se ejecuta nada en segundo plano cuando no estás en una sesión.",
+    "a8": "Elige Clásico, Grave, Nítido o Suave, o carga tu propio clip de audio corto. Los sonidos están desactivados hasta que los actives, y hay un control de volumen.",
+    "a9": "Arrástralo a donde quieras. Usa el icono de la bandeja / barra de menús (o haz clic derecho sobre el gato) para ocultarlo, volver a mostrarlo o enviarlo a otro monitor.",
+    "q1": "¿De verdad es gratis?",
+    "q10": "¿Funciona con varios monitores y apps a pantalla completa?",
+    "q11": "Windows dice que la app es de un editor desconocido. ¿Es normal?",
+    "q12": "¿Y la privacidad?",
+    "q2": "¿Lee lo que escribo?",
+    "q3": "¿Por qué macOS pide permisos?",
+    "q4": "¿Cómo funciona el temporizador?",
+    "q5": "¿Qué hace exactamente el guardián de concentración?",
+    "q6": "¿Qué navegadores admite el guardián?",
+    "q7": "¿Ralentiza mi ordenador?",
+    "q8": "¿Puedo cambiar los sonidos del teclado?",
+    "q9": "¿Cómo muevo u oculto al gato?",
+    "title": "Preguntas, <em>respondidas</em>"
+  },
+  "features": {
+    "chipCoats": "🎨 Gatos y perros",
+    "chipGuard": "🛡️ Guardián de concentración",
+    "chipNap": "💤 Siestas de descanso",
+    "chipPet": "🤚 Caricias",
+    "chipStats": "📊 Estadísticas y ajustes",
+    "chipTimer": "⏰ Temporizador",
+    "chipTyping": "⌨️ Compañero de tecleo",
+    "coatsText": "Gatos negro, naranja, atigrado gris, esmoquin, blanco, siamés, azul ruso, calicó, carey y de pelo largo, y además un golden retriever, un labrador negro, un dálmata, un corgi y un teckel. Cámbialo cuando quieras: a nadie le importa.",
+    "coatsTitle": "Diez gatos, cinco perros",
+    "guardNote": "Funciona comparando títulos de ventanas y pestañas, así que es un empujoncito amable, no un candado.",
+    "guardText": "Haz una lista de lo que te tienta. Durante una sesión, si aparece una pestaña o ventana que coincide, tu gato niega con la cabeza y, en modo estricto, la cierra o la minimiza por ti.",
+    "guardTitle": "Guardián de concentración",
+    "lead": "Siete pequeñas cosas que suman días más tranquilos y concentrados.",
+    "napText": "Cuando termina una sesión, tu gato se acurruca en su cesta y te sugiere una forma de descansar: estirarte, beber un vaso de agua, mirar por la ventana. ¿Lo prefieres más discreto? Deja que el descanso pase en la esquina.",
+    "napTitle": "Siestas de descanso",
+    "petText": "Mantén pulsado sobre tu gato. Cierra los ojos, empieza a ronronear y salen corazoncitos flotando. Muy recomendable entre correos complicados.",
+    "petTitle": "Caricias",
+    "statsText": "Mantén una racha, echa un vistazo a tus últimos siete días y fija un objetivo diario. Ajusta el temporizador, los descansos, los sonidos (cuatro juegos de teclado o tu propio clip) y el guardián de concentración.",
+    "statsTitle": "Estadísticas y ajustes",
+    "timerText": "Pulsa el pequeño reloj del escritorio para empezar una sesión. Arrástralo arriba o abajo, o usa la rueda encima, para elegir de 1 a 120 minutos. Vuelve a pulsar para pausar.",
+    "timerTitle": "Temporizador de concentración",
+    "title": "Lo que tu gato <em>sabe hacer</em>",
+    "typingText": "Cada tecla que pulsas, tu gato la pulsa también: pata izquierda, pata derecha, como un compañero de trabajo diminuto. Solo nota que se ha pulsado una tecla; lo que escribes nunca se lee ni se guarda.",
+    "typingTitle": "Compañero de tecleo"
+  },
+  "footer": {
+    "made": "Hecho por",
+    "privacy": "Privacidad",
+    "small": "© 2026 colaboradores de Pawmodoro · Licencia MIT · Hecho con cariño para gatos y escritorios tranquilos.",
+    "title": "Menos scroll, <em>más ronroneos.</em>"
+  },
+  "hero": {
+    "downloadLinux": "Descargar para Linux",
+    "downloadMac": "Descargar para macOS",
+    "downloadWindows": "Descargar para Windows",
+    "eyebrow": "Gratis para macOS, Windows y Linux",
+    "lead": "Pawmodoro es un gatito (o un perrito) que vive en una esquina de tu pantalla. Teclea contigo, lleva la cuenta del tiempo mientras trabajas, ahuyenta las distracciones y se echa una siesta cuando toca descansar.",
+    "note": "Sin cuenta. Sin suscripción. Sin muro de pago. Solo un gato (o un perro).",
+    "title": "Un gato diminuto para tu escritorio.<br /><em>Una gran ayuda para concentrarte.</em>"
+  },
+  "how": {
+    "step1Text": "Descarga el instalador para tu sistema. Es gratis, para siempre.",
+    "step1Title": "Descarga",
+    "step2Text": "Elige un pelaje, ponle un gorro si quieres y arrástralo a cualquier parte de la pantalla.",
+    "step2Title": "Elige un gato",
+    "step3Text": "Empieza una sesión y ponte manos a la obra. Tu gato te cubre las espaldas.",
+    "step3Title": "Pulsa el reloj",
+    "title": "En marcha <em>en un minuto</em>"
+  },
+  "lang": {
+    "label": "Idioma"
+  },
+  "nav": {
+    "coats": "Pelajes",
+    "download": "Descarga gratis",
+    "faq": "Preguntas",
+    "features": "Funciones",
+    "github": "GitHub",
+    "skip": "Saltar al contenido"
+  },
+  "preview": {
+    "goal": "objetivo de hoy",
+    "guardBubble": "Ahora no, ¡a lo tuyo! 🐾",
+    "napBubble": "Hora de estirar las piernas",
+    "streak": "días de racha",
+    "tabInbox": "✉️ Bandeja de entrada",
+    "tabReport": "📄 Borrador del informe",
+    "timerCaption": "Arrastra o usa la rueda para ajustar · pulsa para empezar",
+    "week": "esta semana"
+  },
+  "strip": {
+    "title": "Elige a tu compañero"
+  }
+}
