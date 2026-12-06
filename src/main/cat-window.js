@@ -2,7 +2,8 @@
 const path = require('node:path');
 const { BrowserWindow, screen } = require('electron');
 
-const CAT_SIZE = { width: 220, height: 210 };
+// Extra room above the cat leaves space for hats and speech bubbles.
+const CAT_SIZE = { width: 230, height: 230 };
 const EDGE_MARGIN = 24;
 
 let catWindow = null;
