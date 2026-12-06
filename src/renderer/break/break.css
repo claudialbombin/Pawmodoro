@@ -1,0 +1,151 @@
+/* The full-screen break: soft lavender, the pet asleep in the middle. */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
+  color: #2b2150;
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #f3ecff 55%, #e6dbff 100%);
+}
+
+.break {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+  animation: fade-in 600ms ease-out;
+}
+
+.break-pet {
+  width: min(420px, 60vw);
+  aspect-ratio: 200 / 190;
+}
+
+.break-pet svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.break-pet .nap-body {
+  transform-origin: 112px 140px;
+  animation: nap-breathe 3.2s ease-in-out infinite;
+}
+
+.break-pet .nap-zzz text {
+  opacity: 0;
+  animation: zzz 3s ease-in-out infinite;
+}
+
+.break-pet .nap-zzz .z2 {
+  animation-delay: 0.6s;
+}
+
+.break-pet .nap-zzz .z3 {
+  animation-delay: 1.2s;
+}
+
+h1 {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 900;
+}
+
+.break-tip {
+  max-width: 520px;
+  margin: 0;
+  color: #6e6491;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.break-time {
+  margin: 6px 0 0;
+  font-size: 64px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: #5a43a8;
+}
+
+.break-bar {
+  width: min(420px, 70vw);
+  height: 14px;
+  border-radius: 999px;
+  background: #e4daf9;
+  overflow: hidden;
+}
+
+.break-bar span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8f7bd6, #ff9fb8);
+  transition: width 250ms linear;
+}
+
+#break-skip {
+  margin-top: 10px;
+  padding: 10px 26px;
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #5a43a8;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(90, 67, 168, 0.15);
+  cursor: pointer;
+}
+
+#break-skip:hover {
+  background: #f6f0ff;
+}
+
+.break-hint {
+  margin: 0;
+  color: #9a90bb;
+  font-size: 13px;
+}
+
+@keyframes nap-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.02, 1.06);
+  }
+}
+
+@keyframes zzz {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
