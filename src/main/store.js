@@ -15,6 +15,13 @@ const defaults = {
   timer: {
     focusMinutes: 25,
   },
+  breaks: {
+    enabled: true,
+    minutes: 5,
+    // 'basket': the cat naps in its basket with a rest idea.
+    // 'corner': the cat stays put and the break just counts down quietly.
+    style: 'basket',
+  },
   guard: {
     // 'off' | 'gentle' (warn only) | 'strict' (close or minimize)
     mode: 'gentle',

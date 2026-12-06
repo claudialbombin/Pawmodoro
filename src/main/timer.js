@@ -9,7 +9,7 @@ class FocusTimer extends EventEmitter {
   constructor(store) {
     super();
     this.store = store;
-    this.phase = 'idle'; // 'idle' | 'focus'
+    this.phase = 'idle'; // 'idle' | 'focus' | 'break'
     this.paused = false;
     this.durationMs = this.focusMinutes() * 60000;
     this.remainingMs = this.durationMs;
@@ -22,6 +22,15 @@ class FocusTimer extends EventEmitter {
     return TimerMath.clampMinutes(this.store.get('timer.focusMinutes'));
   }
 
+  breakSettings() {
+    const breaks = this.store.get('breaks') || {};
+    return {
+      enabled: breaks.enabled !== false,
+      minutes: TimerMath.clampMinutes(breaks.minutes, 1, 60),
+      style: breaks.style === 'corner' ? 'corner' : 'basket',
+    };
+  }
+
   snapshot() {
     return {
       phase: this.phase,
@@ -30,6 +39,7 @@ class FocusTimer extends EventEmitter {
       durationMs: this.durationMs,
       remainingMs: this.remainingMs,
       focusMinutes: this.focusMinutes(),
+      breakStyle: this.breakSettings().style,
     };
   }
 
@@ -79,6 +89,19 @@ class FocusTimer extends EventEmitter {
     if (this.phase === 'idle') this.start();
     else if (this.paused) this.resume();
     else this.pause();
+  }
+
+  // Start a break right away, e.g. from the tray menu.
+  startBreak() {
+    if (this.phase === 'break') return;
+    this.beginPhase('break', this.breakSettings().minutes * 60000);
+    this.emit('break-start', this.snapshot());
+  }
+
+  skipBreak() {
+    if (this.phase !== 'break') return;
+    this.resetToIdle();
+    this.emit('break-skip');
   }
 
   stop() {
@@ -139,7 +162,12 @@ class FocusTimer extends EventEmitter {
   finishPhase() {
     const completed = { phase: this.phase, durationMs: this.durationMs };
     this.resetToIdle();
-    if (completed.phase === 'focus') this.emit('focus-complete', completed);
+    if (completed.phase === 'focus') {
+      this.emit('focus-complete', completed);
+      if (this.breakSettings().enabled) this.startBreak();
+    } else if (completed.phase === 'break') {
+      this.emit('break-complete', completed);
+    }
   }
 
   // --- persistence --------------------------------------------------------------
