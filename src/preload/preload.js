@@ -21,4 +21,16 @@ contextBridge.exposeInMainWorld('meow', {
     onState: (callback) => ipcRenderer.on('timer:state', (_event, state) => callback(state)),
     onFocusComplete: (callback) => ipcRenderer.on('timer:focus-complete', () => callback()),
   },
+  guard: {
+    status: () => ipcRenderer.invoke('guard:status'),
+    onWarned: (callback) => ipcRenderer.on('guard:warned', (_event, info) => callback(info)),
+    onBlocked: (callback) => ipcRenderer.on('guard:blocked', (_event, info) => callback(info)),
+  },
+  settings: {
+    get: () => ipcRenderer.invoke('settings:get'),
+    set: (key, value) => ipcRenderer.invoke('settings:set', key, value),
+    onChanged: (callback) =>
+      ipcRenderer.on('settings:changed', (_event, settings) => callback(settings)),
+    onOpenTab: (callback) => ipcRenderer.on('settings:open-tab', (_event, tab) => callback(tab)),
+  },
 });
