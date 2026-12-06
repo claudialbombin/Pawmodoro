@@ -1,0 +1,40 @@
+// Settings read/write channel. Renderers may only change keys listed in
+// VALIDATORS, and every value is sanitised before it reaches the store.
+const { ipcMain, BrowserWindow } = require('electron');
+const GuardMatch = require('../shared/guard-match');
+
+const oneOf = (...allowed) => (value) => (allowed.includes(value) ? value : undefined);
+
+const VALIDATORS = {
+  'guard.mode': oneOf('off', 'gentle', 'strict'),
+  'guard.action': oneOf('close', 'minimize'),
+  'guard.sites': (value) => (Array.isArray(value) ? GuardMatch.normalizeList(value) : undefined),
+};
+
+function broadcast(store) {
+  const settings = store.store;
+  for (const win of BrowserWindow.getAllWindows()) {
+    win.webContents.send('settings:changed', settings);
+  }
+}
+
+function registerSettingsIpc(store, { onChange = () => {}, extraHandlers = {} } = {}) {
+  ipcMain.handle('settings:get', () => store.store);
+
+  ipcMain.handle('settings:set', (_event, key, value) => {
+    const validate = VALIDATORS[key];
+    if (!validate) throw new Error(`Unknown setting: ${key}`);
+    const clean = validate(value);
+    if (clean === undefined) throw new Error(`Invalid value for ${key}`);
+    store.set(key, clean);
+    onChange(key, clean);
+    broadcast(store);
+    return clean;
+  });
+
+  for (const [channel, handler] of Object.entries(extraHandlers)) {
+    ipcMain.handle(channel, handler);
+  }
+}
+
+module.exports = { registerSettingsIpc, broadcast, VALIDATORS };
