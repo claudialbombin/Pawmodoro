@@ -10,7 +10,8 @@ const { FocusTimer } = require('./timer');
 const TimerMath = require('../shared/timer-math');
 const { FocusGuard } = require('./focus-guard');
 const { openSettings } = require('./settings-window');
-const { registerSettingsIpc } = require('./settings-ipc');
+const { registerSettingsIpc, broadcast } = require('./settings-ipc');
+const customSound = require('./custom-sound');
 
 let timer = null;
 let guard = null;
@@ -21,6 +22,10 @@ const isTest = Boolean(process.env.MEOW_TEST);
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 }
+
+// Key sounds are triggered by typing in *other* apps, so the cat window never
+// gets the user gesture Chromium normally wants before playing audio.
+app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 function displayMenu() {
   const current = catWindow.currentDisplayId();
@@ -207,6 +212,16 @@ app.whenReady().then(() => {
     },
     extraHandlers: {
       'guard:status': () => guard.status(),
+      'sounds:choose-custom': async (event) => {
+        const result = await customSound.chooseCustomSound(store, event);
+        if (result.ok) broadcast(store);
+        return result;
+      },
+      'sounds:get-custom': () => customSound.readCustomSound(store),
+      'sounds:clear-custom': async () => {
+        await customSound.clearCustomSound(store);
+        broadcast(store);
+      },
     },
   });
   const win = catWindow.createCatWindow(store);
