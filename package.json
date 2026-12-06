@@ -28,7 +28,8 @@
     "build:win": "electron-builder --win",
     "build:linux": "electron-builder --linux",
     "pack": "electron-builder --dir",
-    "icons": "electron tools/render-icons.js"
+    "icons": "electron tools/render-icons.js",
+    "site:sync": "node tools/sync-site-assets.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
