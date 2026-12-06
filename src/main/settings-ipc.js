@@ -11,8 +11,20 @@ const oneOf = (...allowed) => (value) => (allowed.includes(value) ? value : unde
 const bool = (value) => (typeof value === 'boolean' ? value : undefined);
 const numberIn = (min, max) => (value) =>
   typeof value === 'number' && Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : undefined;
+const intIn = (min, max) => (value) => {
+  const clean = numberIn(min, max)(value);
+  return clean === undefined ? undefined : Math.round(clean);
+};
 
 const VALIDATORS = {
+  'window.visible': bool,
+  'typing.enabled': bool,
+  'timer.focusMinutes': intIn(1, 120),
+  'breaks.enabled': bool,
+  'breaks.minutes': intIn(1, 60),
+  'breaks.style': oneOf('basket', 'corner'),
+  'goals.dailySessions': intIn(1, 16),
+  'app.launchAtLogin': bool,
   'cat.coat': oneOf(...COATS.map((coat) => coat.id)),
   'cat.accessories.hat': oneOf(...accessoryIds('hat')),
   'cat.accessories.glasses': oneOf(...accessoryIds('glasses')),
