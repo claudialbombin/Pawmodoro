@@ -1,7 +1,7 @@
 {
   "name": "pawmodoro",
   "productName": "Pawmodoro",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "A free little cat that sits on your desktop, taps along while you type and keeps you focused.",
   "main": "src/main/main.js",
   "author": {
