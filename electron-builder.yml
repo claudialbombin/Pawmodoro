@@ -1,0 +1,10 @@
+appId: io.github.pawmodoro
+productName: Pawmodoro
+directories:
+  output: dist
+  buildResources: build
+files:
+  - src/**/*
+  - assets/**/*
+  - package.json
+  - '!**/*.map'
