@@ -4,7 +4,7 @@
 
 # Pawmodoro
 
-**A tiny cat (or dog) for your desk. A big help for your focus.**
+**A tiny pal for your desk. A big help for your focus.**
 
 [![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A520-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
