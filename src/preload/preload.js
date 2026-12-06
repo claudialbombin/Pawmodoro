@@ -19,7 +19,9 @@ contextBridge.exposeInMainWorld('meow', {
     stop: () => ipcRenderer.send('timer:stop'),
     setMinutes: (minutes) => ipcRenderer.send('timer:set-minutes', minutes),
     onState: (callback) => ipcRenderer.on('timer:state', (_event, state) => callback(state)),
+    skipBreak: () => ipcRenderer.send('timer:skip-break'),
     onFocusComplete: (callback) => ipcRenderer.on('timer:focus-complete', () => callback()),
+    onBreakComplete: (callback) => ipcRenderer.on('timer:break-complete', () => callback()),
   },
   guard: {
     status: () => ipcRenderer.invoke('guard:status'),
