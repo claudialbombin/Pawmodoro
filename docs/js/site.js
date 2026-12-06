@@ -15,7 +15,7 @@
   // Visitors who arrived from this project's portfolio page go back to that page; everyone
   // else goes to the portfolio home. Only the current visit counts: nothing is stored.
   const HOME_ORIGIN = 'https://claudialbombin.github.io';
-  const HOME_URL = `${HOME_ORIGIN}/#`;
+  const HOME_URL = `${HOME_ORIGIN}/#/`;
   const PROJECT_URL = `${HOME_ORIGIN}/#/works/pawmodoro`;
 
   function cameFromPortfolio() {
