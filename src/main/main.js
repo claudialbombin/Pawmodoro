@@ -4,8 +4,10 @@ const { app, ipcMain, screen } = require('electron');
 const { getStore } = require('./store');
 const catWindow = require('./cat-window');
 const tray = require('./tray');
+const keyboard = require('./keyboard-listener');
 
 const isDev = process.argv.includes('--dev');
+const isTest = Boolean(process.env.MEOW_TEST);
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();
@@ -21,6 +23,20 @@ function displayMenu() {
   }));
 }
 
+function setTypingBuddy(enabled) {
+  getStore().set('typing.enabled', enabled);
+  if (enabled) startTypingBuddy();
+  else keyboard.stop();
+  tray.refreshTray();
+}
+
+function startTypingBuddy() {
+  keyboard.start({
+    onKeyTap: () => catWindow.sendToCat('cat:key-tap'),
+    promptForPermission: !isTest,
+  });
+}
+
 function menuTemplate() {
   return [
     {
@@ -29,6 +45,12 @@ function menuTemplate() {
         catWindow.toggleVisible();
         tray.refreshTray();
       },
+    },
+    {
+      label: 'Typing buddy',
+      type: 'checkbox',
+      checked: getStore().get('typing.enabled'),
+      click: (item) => setTypingBuddy(item.checked),
     },
     { label: 'Move to display', submenu: displayMenu() },
     { type: 'separator' },
@@ -58,10 +80,13 @@ app.whenReady().then(() => {
   const win = catWindow.createCatWindow(store);
   if (isDev) win.webContents.openDevTools({ mode: 'detach' });
   tray.createTray(menuTemplate);
+  if (store.get('typing.enabled')) startTypingBuddy();
 
   screen.on('display-added', tray.refreshTray);
   screen.on('display-removed', tray.refreshTray);
 });
+
+app.on('will-quit', () => keyboard.stop());
 
 app.on('second-instance', () => catWindow.setVisible(true));
 

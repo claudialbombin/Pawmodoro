@@ -81,3 +81,58 @@ body {
 #cat.blink .cat-eyes-closed {
   visibility: visible;
 }
+
+/* --- typing buddy -------------------------------------------------------- */
+
+.cat-paw {
+  transition: transform 70ms ease-out;
+}
+
+#cat.tap-left .cat-paw-left,
+#cat.tap-right .cat-paw-right {
+  transform: translateY(-9px) rotate(-4deg);
+  transition-duration: 40ms;
+}
+
+#cat.tap-right .cat-paw-right {
+  transform: translateY(-9px) rotate(4deg);
+}
+
+#cat.tap-left .cat-head,
+#cat.tap-right .cat-head {
+  transform: translateY(1px);
+}
+
+.cat-paw-left {
+  transform-origin: 80px 150px;
+}
+
+.cat-paw-right {
+  transform-origin: 120px 150px;
+}
+
+/* A random letter pops off the keyboard on each tap. */
+.key-letter {
+  position: absolute;
+  bottom: 44px;
+  color: #7a5aa6;
+  font-size: 14px;
+  font-weight: 800;
+  text-shadow: 0 1px 0 #fff;
+  pointer-events: none;
+  animation: letter-fly 0.9s ease-out forwards;
+}
+
+@keyframes letter-fly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(var(--spin));
+  }
+}

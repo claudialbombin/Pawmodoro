@@ -10,4 +10,7 @@ contextBridge.exposeInMainWorld('meow', {
     ignoreMouse: (ignore) => ipcRenderer.send('cat:ignore-mouse', ignore),
     contextMenu: () => ipcRenderer.send('cat:context-menu'),
   },
+  // Fires once per key press anywhere on the system. No key information is
+  // passed along, only the fact that a key went down.
+  onKeyTap: (callback) => ipcRenderer.on('cat:key-tap', () => callback()),
 });
