@@ -168,24 +168,23 @@
   );
 
   // --- coat strip ------------------------------------------------------------------
+  // Buttons are built once and only updated afterwards, so keyboard focus is kept.
   const strip = $('#coat-strip');
-  function renderStrip() {
-    strip.innerHTML = '';
-    for (const coat of Coats.COATS) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.setAttribute('role', 'radio');
-      button.setAttribute('aria-checked', String(coat.id === demoCoat));
-      button.dataset.i18n = `coatNames.${coat.id}`;
-      button.textContent = t(`coatNames.${coat.id}`, coat.name);
-      button.addEventListener('click', () => {
-        demoCoat = coat.id;
-        renderDemo();
-        renderStrip();
-        say(t('demo.hello', 'Hello! 👋'));
-      });
-      strip.append(button);
-    }
+  for (const coat of Coats.COATS) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(coat.id === demoCoat));
+    button.dataset.i18n = `coatNames.${coat.id}`;
+    button.textContent = coat.name;
+    button.addEventListener('click', () => {
+      demoCoat = coat.id;
+      for (const other of strip.children) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      renderDemo();
+      say(t('demo.hello', 'Hello! 👋'));
+    });
+    strip.append(button);
   }
 
   // --- coat gallery ------------------------------------------------------------------
@@ -199,13 +198,25 @@
     gallery.append(card);
   }
 
+  // Runs a decorative loop only while its element is on screen, and never for
+  // visitors who asked their system for reduced motion.
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loopWhileVisible(el, step, ms) {
+    if (reducedMotion) return;
+    let timer = null;
+    new IntersectionObserver((entries) => {
+      clearInterval(timer);
+      timer = entries[entries.length - 1].isIntersecting ? setInterval(step, ms) : null;
+    }).observe(el);
+  }
+
   // --- feature previews -----------------------------------------------------------------
   const previews = {
     typing(el) {
       el.innerHTML = `<div class="preview-cat">${drawCat('grey-tabby')}</div>`;
       const cat = el.querySelector('.preview-cat');
       let side = 'left';
-      setInterval(() => {
+      loopWhileVisible(el, () => {
         cat.classList.add(`tap-${side}`);
         const s = side;
         setTimeout(() => cat.classList.remove(`tap-${s}`), 100);
@@ -220,7 +231,7 @@
       const ring = el.querySelector('.preview-clock');
       const face = ring.querySelector('span');
       let left = 25 * 60;
-      setInterval(() => {
+      loopWhileVisible(el, () => {
         left = left <= 0 ? 25 * 60 : left - 7;
         const m = Math.floor(left / 60);
         const s = left % 60;
@@ -254,7 +265,7 @@
     pet(el) {
       el.innerHTML = `<div class="preview-cat purring">${drawCat('siamese', { accessories: { neck: 'bell' } })}</div>`;
       const cat = el.querySelector('.preview-cat');
-      setInterval(() => {
+      loopWhileVisible(el, () => {
         const h = document.createElement('span');
         h.className = 'heart';
         h.textContent = '♥';
@@ -286,7 +297,13 @@
     if (build) build(el);
   });
 
-  // --- downloads: highlight the visitor's system ------------------------------------------
+  // --- downloads: point the main button at the visitor's system ---------------------------
+  // Phones and tablets get null: there is nothing to install on them.
+  function isPhoneOrTablet() {
+    const touchMac = /Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1;
+    return touchMac || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  }
+
   function detectOs() {
     const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
     const ua = navigator.userAgent;
@@ -296,18 +313,40 @@
     return null;
   }
 
-  const os = detectOs();
-  if (os) {
-    document.querySelectorAll(`[data-os="${os}"]`).forEach((el) => el.classList.add('primary-os'));
-    const heroButtons = $('#hero-buttons');
-    const mine = heroButtons.querySelector(`[data-os="${os}"]`);
-    if (mine) heroButtons.prepend(mine);
-  } else {
-    document.querySelector('#hero-buttons .button').classList.add('primary-os');
+  // i18n.js translates these elements afterwards through their data-i18n key.
+  function setText(el, key, fallback) {
+    el.dataset.i18n = key;
+    el.textContent = fallback;
   }
 
-  renderDemo();
-  renderStrip();
+  const HERO_LABELS = {
+    mac: ['hero.downloadMac', 'Download for macOS'],
+    windows: ['hero.downloadWindows', 'Download for Windows'],
+    linux: ['hero.downloadLinux', 'Download for Linux'],
+  };
 
-  window.Pawmodoro.site = { renderStrip };
+  const phone = isPhoneOrTablet();
+  const os = phone ? null : detectOs();
+  if (os) {
+    const cards = document.querySelectorAll(`.download-card[data-os="${os}"]`);
+    cards.forEach((card) => card.classList.add('primary-os'));
+    const heroDownload = $('#hero-download');
+    setText(heroDownload, ...HERO_LABELS[os]);
+    // Linux has two formats, so its button leads to the download section instead.
+    if (cards.length === 1) heroDownload.href = cards[0].href;
+  } else if (phone) {
+    setText(
+      $('#hero-note'),
+      'hero.phoneNote',
+      'Pawmodoro runs on computers, so open this page on your Mac, Windows or Linux machine to install it.'
+    );
+  }
+
+  // --- privacy link: the answer lives in a collapsed FAQ entry, so open it ------------------
+  if (window.location.hash === '#privacy') $('#privacy').open = true;
+
+  // Hide the second link when the main button already leads to the same section.
+  $('#hero-all').hidden = $('#hero-download').getAttribute('href') === '#download';
+
+  renderDemo();
 })();
