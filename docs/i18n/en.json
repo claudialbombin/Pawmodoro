@@ -1,8 +1,21 @@
 {
+  "aria": {
+    "accessories": "Accessory types",
+    "clock": "Start or pause a demo focus session",
+    "demo": "Interactive preview",
+    "home": "Pawmodoro home",
+    "mainNav": "Main",
+    "pet": "A cartoon pet sitting at a tiny keyboard"
+  },
   "coatNames": {
     "black": "Black",
+    "black-lab": "Black Labrador",
     "calico": "Calico",
+    "corgi": "Corgi",
+    "dachshund": "Dachshund",
+    "dalmatian": "Dalmatian",
     "ginger": "Ginger",
+    "golden-retriever": "Golden retriever",
     "grey-tabby": "Grey tabby",
     "longhair": "Fluffy longhair",
     "russian-blue": "Russian Blue",
@@ -36,7 +49,7 @@
     "deb": "Debian / Ubuntu",
     "lead": "No trial, no licence key, no account. Pawmodoro is an open-source project, and every feature is included.",
     "mac": "macOS · Intel & Apple silicon",
-    "note": "The apps aren't signed with a paid certificate, so on first launch macOS may ask you to confirm (right-click → Open) and Windows SmartScreen may show \"More info → Run anyway\".",
+    "note": "The apps aren't signed with a paid certificate, so the first launch needs a confirmation. On macOS, try to open it once, then go to System Settings → Privacy & Security and choose \"Open Anyway\". On Windows, SmartScreen may show \"More info → Run anyway\".",
     "title": "Free — <em>download for your OS</em>",
     "windows": "Windows 10 / 11"
   },
@@ -44,13 +57,13 @@
     "a1": "Yes. There is no paid tier, no trial and no ads. The source code is on GitHub under the MIT licence.",
     "a10": "Yes. The cat remembers which screen it was on and floats above other windows, including full-screen apps on macOS.",
     "a11": "That warning appears for apps without a paid code-signing certificate. Click \"More info\" and then \"Run anyway\". You can also build it yourself from the source.",
-    "a12": "Everything stays on your computer: settings and stats live in a local file. No account, no analytics, no network requests. This website doesn't use cookies either — it only remembers your language choice in your own browser.",
+    "a12": "Everything the app knows stays on your computer: settings and stats live in a local file. No account, no analytics, no network requests. This website has no analytics and sets no cookies; it only remembers your language choice in your own browser. It is hosted on GitHub Pages, and GitHub logs visitors' IP addresses for security.",
     "a2": "No. The app only learns that a key was pressed so the paws can move. Letters, words and passwords are never read, stored or sent.",
     "a3": "Accessibility access lets the cat notice key presses in other apps. Automation access lets the focus guard close distracting browser tabs. Both are optional: without them the cat still works, just with fewer tricks.",
     "a4": "Click the clock on the desk to start or pause. Before starting, drag up or down or scroll over it to set the length. When the session ends, a break begins automatically (you can turn that off).",
     "a5": "During a session it checks window and tab titles against your list every few seconds. Gentle mode only reminds you; strict mode closes or minimizes the match. It can't see page content. On macOS it also checks browser tab addresses; on Windows and Linux a site that doesn't show its name in the title won't be caught.",
     "a6": "On macOS it can close single tabs in Safari, Chrome, Brave, Edge, Arc, Vivaldi and Opera. On Windows it works with any browser whose window title shows the page. On Linux it needs an X11 session with wmctrl (and xdotool for single tabs); Wayland doesn't allow it.",
-    "a7": "It's designed to sit quietly: the cat is a small vector drawing, the timer ticks a few times a second, and nothing runs in the background when you're not in a session.",
+    "a7": "It's designed to sit quietly: the cat is a small vector drawing, and the timer and the focus guard only run during a session. Between sessions it just waits for key presses so the paws can move.",
     "a8": "Pick Classic, Deep, Crisp or Soft, or load your own short audio clip. Sounds are off until you turn them on, and there's a volume slider.",
     "a9": "Drag it anywhere. Use the tray / menu bar icon (or right-click the cat) to hide it, show it again or send it to another monitor.",
     "q1": "Is it really free?",
@@ -94,18 +107,23 @@
     "typingTitle": "Typing buddy"
   },
   "footer": {
+    "label": "Footer",
+    "legalNotice": "Legal notice",
     "made": "Made by",
     "privacy": "Privacy",
     "small": "© 2026 Pawmodoro contributors · MIT licence · Made with love for cats and calm desks.",
+    "terms": "Terms",
     "title": "Less scrolling, <em>more purring.</em>"
   },
   "hero": {
+    "allDownloads": "See all downloads",
     "downloadLinux": "Download for Linux",
     "downloadMac": "Download for macOS",
     "downloadWindows": "Download for Windows",
     "eyebrow": "Free for macOS, Windows & Linux",
     "lead": "Pawmodoro is a little cat (or dog) that lives in the corner of your screen. It taps along while you type, keeps time while you work, shoos away distractions and curls up for a nap when it's break time.",
     "note": "No account. No subscription. No paywall. Just a cat (or a dog).",
+    "phoneNote": "Pawmodoro runs on computers, so open this page on your Mac, Windows or Linux machine to install it.",
     "title": "A tiny pal for your desk.<br /><em>A big help for your focus.</em>"
   },
   "how": {
@@ -120,6 +138,84 @@
   "lang": {
     "label": "Language"
   },
+  "legal": {
+    "updated": "Last updated on 14 December 2026.",
+    "legalNotice": {
+      "content": {
+        "text": "The text, code and illustrations belong to the Pawmodoro contributors and are published under the MIT licence. The origin of every image is listed in the <a href=\"https://github.com/claudialbombin/Pawmodoro/blob/main/CREDITS.md\">image credits</a>.",
+        "title": "Content and images"
+      },
+      "description": "Who is behind the Pawmodoro website, how to get in touch and who owns its content.",
+      "metaTitle": "Legal notice — Pawmodoro",
+      "more": {
+        "text": "See also the <a href=\"privacy.html\">privacy policy</a> and the <a href=\"terms.html\">terms and conditions</a>.",
+        "title": "Related pages"
+      },
+      "owner": {
+        "text": "Name: Claudia López Bombín<br />Contact email: <a href=\"mailto:hello.pawmodoro@gmail.com\">hello.pawmodoro@gmail.com</a><br />Location: Madrid, Spain",
+        "title": "Website owner"
+      },
+      "purpose": {
+        "text": "This website presents and distributes Pawmodoro, a free, open-source student project. It sells nothing and carries no advertising.",
+        "title": "Purpose"
+      },
+      "title": "Legal notice"
+    },
+    "privacy": {
+      "app": {
+        "text": "The app works offline. Settings, your list of distracting sites and your session statistics are saved in a file on your computer until you delete it. The app notices that a key was pressed, never which text you write. During a session, the focus guard compares window and tab titles (and tab addresses on macOS) with your list, on your computer, and does not save them.",
+        "title": "The desktop app"
+      },
+      "description": "What Pawmodoro and its website do with your data: almost nothing leaves your computer. Who is responsible, what is kept and your rights.",
+      "hosting": {
+        "text": "The site and the installers are hosted by GitHub, which logs visitors' IP addresses for security. The legal basis is the legitimate interest in keeping the service secure. GitHub may process this data outside the European Economic Area and decides how long to keep it, as explained in the <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">GitHub privacy statement</a>. This project has no access to those logs.",
+        "title": "Hosting and downloads"
+      },
+      "metaTitle": "Privacy policy — Pawmodoro",
+      "rights": {
+        "text": "You can ask for access to your personal data, or for its correction, deletion, restriction or portability, and you can object to its use, through the contact in the legal notice. For the logs kept by GitHub, ask GitHub. You can also complain to your data protection authority; in Spain, the <a href=\"https://www.aepd.es/\">AEPD</a>.",
+        "title": "Your rights"
+      },
+      "site": {
+        "text": "There are no accounts, forms, analytics, advertising or cookies. If you use the EN / ES toggle, your choice is saved in your own browser (localStorage) only to show the site in that language. It is never sent anywhere and stays there until you clear your browser data. What you type in the demo is not stored or sent.",
+        "title": "This website"
+      },
+      "title": "Privacy policy",
+      "who": {
+        "text": "Claudia López Bombín runs this website and the Pawmodoro project as a free student project. Contact details are in the <a href=\"aviso-legal.html\">legal notice</a>.",
+        "title": "Who is responsible"
+      }
+    },
+    "terms": {
+      "description": "The conditions for using the Pawmodoro website and downloading the free desktop app: what you get, the licence and what is not guaranteed.",
+      "licence": {
+        "text": "The app, its drawings and its source code are published under the <a href=\"https://github.com/claudialbombin/Pawmodoro/blob/main/LICENSE\">MIT licence</a>. You may use, copy, change and share them if you keep the licence notice.",
+        "title": "Licence"
+      },
+      "links": {
+        "text": "Downloads and source code are on GitHub, which has its own terms and privacy policy.",
+        "title": "External links"
+      },
+      "metaTitle": "Terms and conditions — Pawmodoro",
+      "offer": {
+        "text": "This site presents Pawmodoro, a desktop companion with a focus timer, and links to its installers. Everything is free: nothing is sold, and there are no accounts or subscriptions.",
+        "title": "What this site offers"
+      },
+      "title": "Terms and conditions",
+      "use": {
+        "text": "In strict mode, the focus guard closes or minimizes windows and tabs that match your list, so save your work before a session. It is a reminder, not a security or parental control tool.",
+        "title": "Using the app"
+      },
+      "warranty": {
+        "text": "The app is provided as is, without warranty, under the terms of the MIT licence. The site or the app may change or stop being available. Nothing here limits rights that the law does not allow to be limited.",
+        "title": "No warranty"
+      }
+    }
+  },
+  "meta": {
+    "description": "Pawmodoro is a free desktop cat (or dog) that taps along while you type, runs a focus timer, keeps distractions away and naps with you on breaks. macOS, Windows and Linux.",
+    "title": "Pawmodoro — a free cat (or dog) companion for focused work"
+  },
   "nav": {
     "coats": "Coats",
     "download": "Download free",
@@ -127,6 +223,12 @@
     "features": "Features",
     "github": "GitHub",
     "skip": "Skip to content"
+  },
+  "notFound": {
+    "back": "Back to Pawmodoro",
+    "metaTitle": "Page not found — Pawmodoro",
+    "text": "There is nothing at this address. The cat looked everywhere, even under the sofa.",
+    "title": "This page wandered off"
   },
   "preview": {
     "goal": "today's goal",
