@@ -1,8 +1,21 @@
 {
+  "aria": {
+    "accessories": "Tipos de accesorios",
+    "clock": "Empezar o pausar una sesión de prueba",
+    "demo": "Demostración interactiva",
+    "home": "Inicio de Pawmodoro",
+    "mainNav": "Principal",
+    "pet": "Una mascota de dibujos sentada ante un teclado diminuto"
+  },
   "coatNames": {
     "black": "Negro",
+    "black-lab": "Labrador negro",
     "calico": "Calicó",
+    "corgi": "Corgi",
+    "dachshund": "Teckel",
+    "dalmatian": "Dálmata",
     "ginger": "Naranja",
+    "golden-retriever": "Golden retriever",
     "grey-tabby": "Atigrado gris",
     "longhair": "Pelo largo esponjoso",
     "russian-blue": "Azul ruso",
@@ -36,21 +49,21 @@
     "deb": "Debian / Ubuntu",
     "lead": "Sin prueba, sin clave de licencia y sin cuenta. Pawmodoro es un proyecto de código abierto e incluye todas las funciones.",
     "mac": "macOS · Intel y Apple silicon",
-    "note": "Las apps no están firmadas con un certificado de pago, así que la primera vez macOS puede pedirte que confirmes (clic derecho → Abrir) y SmartScreen de Windows puede mostrar «Más información → Ejecutar de todas formas».",
+    "note": "Las apps no están firmadas con un certificado de pago, así que la primera vez hay que confirmar que quieres abrirlas. En macOS, intenta abrirla una vez y luego ve a Ajustes del Sistema → Privacidad y seguridad y elige «Abrir igualmente». En Windows, SmartScreen puede mostrar «Más información → Ejecutar de todas formas».",
     "title": "Gratis — <em>descárgalo para tu sistema</em>",
     "windows": "Windows 10 / 11"
   },
   "faq": {
     "a1": "Sí. No hay versión de pago, ni periodo de prueba, ni anuncios. El código fuente está en GitHub con licencia MIT.",
     "a10": "Sí. El gato recuerda en qué pantalla estaba y flota por encima de las demás ventanas, incluidas las apps a pantalla completa en macOS.",
-    "a11": "Ese aviso aparece con las apps que no tienen un certificado de firma de pago. Pulsa «Más información» y luego «Ejecutar de todas formas». También puedes compilarla tú mismo desde el código fuente.",
-    "a12": "Todo se queda en tu ordenador: los ajustes y las estadísticas se guardan en un archivo local. Sin cuenta, sin analíticas y sin peticiones de red. Esta web tampoco usa cookies; solo recuerda el idioma que elijas en tu propio navegador.",
+    "a11": "Ese aviso aparece con las apps que no tienen un certificado de firma de pago. Pulsa «Más información» y luego «Ejecutar de todas formas». También puedes compilarla por tu cuenta desde el código fuente.",
+    "a12": "Todo lo que sabe la app se queda en tu ordenador: los ajustes y las estadísticas se guardan en un archivo local. Sin cuenta, sin analíticas y sin peticiones de red. Esta web no tiene analíticas ni pone cookies; solo recuerda en tu navegador el idioma que elijas. Está alojada en GitHub Pages, y GitHub registra la dirección IP de los visitantes por seguridad.",
     "a2": "No. La app solo sabe que se ha pulsado una tecla para mover las patitas. Las letras, palabras y contraseñas nunca se leen, se guardan ni se envían.",
     "a3": "El acceso de Accesibilidad permite al gato notar las pulsaciones en otras apps. El acceso de Automatización permite al guardián de concentración cerrar pestañas que distraen. Ambos son opcionales: sin ellos el gato sigue funcionando, solo que con menos trucos.",
     "a4": "Pulsa el reloj del escritorio para empezar o pausar. Antes de empezar, arrastra arriba o abajo o usa la rueda sobre él para elegir la duración. Cuando termina la sesión, empieza un descanso automáticamente (puedes desactivarlo).",
     "a5": "Durante una sesión compara cada pocos segundos los títulos de ventanas y pestañas con tu lista. El modo suave solo te lo recuerda; el modo estricto cierra o minimiza lo que coincida. No puede ver el contenido de las páginas. En macOS también revisa la dirección de las pestañas del navegador; en Windows y Linux, una web que no muestre su nombre en el título no se detectará.",
     "a6": "En macOS puede cerrar pestañas sueltas en Safari, Chrome, Brave, Edge, Arc, Vivaldi y Opera. En Windows funciona con cualquier navegador cuyo título de ventana muestre la página. En Linux necesita una sesión X11 con wmctrl (y xdotool para pestañas sueltas); Wayland no lo permite.",
-    "a7": "Está pensado para pasar desapercibido: el gato es un pequeño dibujo vectorial, el temporizador se actualiza unas pocas veces por segundo y no se ejecuta nada en segundo plano cuando no estás en una sesión.",
+    "a7": "Está pensado para pasar desapercibido: el gato es un pequeño dibujo vectorial, y el temporizador y el guardián solo funcionan durante una sesión. Entre sesiones, solo espera a que pulses teclas para mover las patitas.",
     "a8": "Elige Clásico, Grave, Nítido o Suave, o carga tu propio clip de audio corto. Los sonidos están desactivados hasta que los actives, y hay un control de volumen.",
     "a9": "Arrástralo a donde quieras. Usa el icono de la bandeja / barra de menús (o haz clic derecho sobre el gato) para ocultarlo, volver a mostrarlo o enviarlo a otro monitor.",
     "q1": "¿De verdad es gratis?",
@@ -94,18 +107,23 @@
     "typingTitle": "Compañero de tecleo"
   },
   "footer": {
+    "label": "Pie de página",
+    "legalNotice": "Aviso legal",
     "made": "Hecho por",
     "privacy": "Privacidad",
     "small": "© 2026 colaboradores de Pawmodoro · Licencia MIT · Hecho con cariño para gatos y escritorios tranquilos.",
+    "terms": "Términos",
     "title": "Menos scroll, <em>más ronroneos.</em>"
   },
   "hero": {
+    "allDownloads": "Ver todas las descargas",
     "downloadLinux": "Descargar para Linux",
     "downloadMac": "Descargar para macOS",
     "downloadWindows": "Descargar para Windows",
     "eyebrow": "Gratis para macOS, Windows y Linux",
     "lead": "Pawmodoro es un gatito (o un perrito) que vive en una esquina de tu pantalla. Teclea contigo, lleva la cuenta del tiempo mientras trabajas, ahuyenta las distracciones y se echa una siesta cuando toca descansar.",
     "note": "Sin cuenta. Sin suscripción. Sin muro de pago. Solo un gato (o un perro).",
+    "phoneNote": "Pawmodoro funciona en ordenadores: abre esta página en tu Mac, Windows o Linux para instalarlo.",
     "title": "Un pequeño compañero para tu escritorio.<br /><em>Una gran ayuda para concentrarte.</em>"
   },
   "how": {
@@ -120,6 +138,84 @@
   "lang": {
     "label": "Idioma"
   },
+  "legal": {
+    "updated": "Actualizado el 14 de diciembre de 2026.",
+    "legalNotice": {
+      "content": {
+        "text": "Los textos, el código y las ilustraciones son de los colaboradores de Pawmodoro y se publican con licencia MIT. El origen de cada imagen figura en los <a href=\"https://github.com/claudialbombin/Pawmodoro/blob/main/CREDITS.md\">créditos de imágenes</a>.",
+        "title": "Contenido e imágenes"
+      },
+      "description": "Quién está detrás de la web de Pawmodoro, cómo contactar y de quién es su contenido.",
+      "metaTitle": "Aviso legal — Pawmodoro",
+      "more": {
+        "text": "Consulta también la <a href=\"privacy.html\">política de privacidad</a> y los <a href=\"terms.html\">términos y condiciones</a>.",
+        "title": "Páginas relacionadas"
+      },
+      "owner": {
+        "text": "Nombre: Claudia López Bombín<br />Correo de contacto: <a href=\"mailto:hello.pawmodoro@gmail.com\">hello.pawmodoro@gmail.com</a><br />Ubicación: Madrid, España",
+        "title": "Titular de la web"
+      },
+      "purpose": {
+        "text": "Esta web presenta y distribuye Pawmodoro, un proyecto estudiantil gratuito y de código abierto. No vende nada ni lleva publicidad.",
+        "title": "Finalidad"
+      },
+      "title": "Aviso legal"
+    },
+    "privacy": {
+      "app": {
+        "text": "La aplicación funciona sin conexión. Los ajustes, tu lista de webs que distraen y las estadísticas de tus sesiones se guardan en un archivo de tu ordenador hasta que lo borres. La aplicación nota que se ha pulsado una tecla, nunca el texto que escribes. Durante una sesión, el guardián compara los títulos de ventanas y pestañas (y las direcciones de las pestañas en macOS) con tu lista, en tu ordenador, y no los guarda.",
+        "title": "La aplicación de escritorio"
+      },
+      "description": "Qué hacen Pawmodoro y su web con tus datos: casi nada sale de tu ordenador. Quién es responsable, qué se guarda y qué derechos tienes.",
+      "hosting": {
+        "text": "La web y los instaladores están alojados en GitHub, que registra la dirección IP de los visitantes por seguridad. La base legal es el interés legítimo en mantener seguro el servicio. GitHub puede tratar estos datos fuera del Espacio Económico Europeo y decide cuánto tiempo los conserva, como explica su <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">declaración de privacidad</a>. Este proyecto no tiene acceso a esos registros.",
+        "title": "Alojamiento y descargas"
+      },
+      "metaTitle": "Política de privacidad — Pawmodoro",
+      "rights": {
+        "text": "Puedes pedir el acceso a tus datos personales, su rectificación, supresión, limitación o portabilidad, y oponerte a su uso, a través del contacto del aviso legal. Para los registros que guarda GitHub, dirígete a GitHub. También puedes reclamar ante tu autoridad de protección de datos; en España, la <a href=\"https://www.aepd.es/\">AEPD</a>.",
+        "title": "Tus derechos"
+      },
+      "site": {
+        "text": "No hay cuentas, formularios, analítica, publicidad ni cookies. Si usas el selector EN / ES, tu elección se guarda en tu propio navegador (localStorage) solo para mostrarte la web en ese idioma. No se envía a ningún sitio y se queda ahí hasta que borres los datos del navegador. Lo que escribes en la demostración no se guarda ni se envía.",
+        "title": "Esta web"
+      },
+      "title": "Política de privacidad",
+      "who": {
+        "text": "Claudia López Bombín gestiona esta web y el proyecto Pawmodoro, un proyecto estudiantil gratuito. Los datos de contacto están en el <a href=\"aviso-legal.html\">aviso legal</a>.",
+        "title": "Quién es responsable"
+      }
+    },
+    "terms": {
+      "description": "Condiciones para usar la web de Pawmodoro y descargar la aplicación gratuita: qué se ofrece, la licencia y qué no se garantiza.",
+      "licence": {
+        "text": "La aplicación, sus dibujos y su código fuente se publican con la <a href=\"https://github.com/claudialbombin/Pawmodoro/blob/main/LICENSE\">licencia MIT</a>. Puedes usarlos, copiarlos, modificarlos y compartirlos si conservas el aviso de la licencia.",
+        "title": "Licencia"
+      },
+      "links": {
+        "text": "Las descargas y el código fuente están en GitHub, que tiene sus propias condiciones y su política de privacidad.",
+        "title": "Enlaces externos"
+      },
+      "metaTitle": "Términos y condiciones — Pawmodoro",
+      "offer": {
+        "text": "Esta web presenta Pawmodoro, un compañero de escritorio con temporizador de concentración, y enlaza a sus instaladores. Todo es gratis: no se vende nada y no hay cuentas ni suscripciones.",
+        "title": "Qué ofrece esta web"
+      },
+      "title": "Términos y condiciones",
+      "use": {
+        "text": "En modo estricto, el guardián cierra o minimiza las ventanas y pestañas que coinciden con tu lista, así que guarda tu trabajo antes de una sesión. Es un recordatorio, no una herramienta de seguridad ni de control parental.",
+        "title": "Uso de la aplicación"
+      },
+      "warranty": {
+        "text": "La aplicación se ofrece tal cual, sin garantía, según los términos de la licencia MIT. La web o la aplicación pueden cambiar o dejar de estar disponibles. Nada de esto limita los derechos que la ley no permite limitar.",
+        "title": "Sin garantía"
+      }
+    }
+  },
+  "meta": {
+    "description": "Pawmodoro es un gato (o perro) de escritorio gratuito que teclea contigo, lleva un temporizador de concentración, aleja las distracciones y se echa la siesta en tus descansos. macOS, Windows y Linux.",
+    "title": "Pawmodoro — un gato (o perro) gratis que te ayuda a concentrarte"
+  },
   "nav": {
     "coats": "Pelajes",
     "download": "Descarga gratis",
@@ -127,6 +223,12 @@
     "features": "Funciones",
     "github": "GitHub",
     "skip": "Saltar al contenido"
+  },
+  "notFound": {
+    "back": "Volver a Pawmodoro",
+    "metaTitle": "Página no encontrada — Pawmodoro",
+    "text": "No hay nada en esta dirección. El gato ha buscado por todas partes, hasta debajo del sofá.",
+    "title": "Esta página se ha escapado"
   },
   "preview": {
     "goal": "objetivo de hoy",
