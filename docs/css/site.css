@@ -4,7 +4,7 @@
   --bg-deep: #ece3ff;
   --card: #ffffff;
   --ink: #2b2150;
-  --muted: #6e6491;
+  --muted: #5f5584;
   --line: #e4daf9;
   --accent: #7c5cd6;
   --accent-dark: #5b3fb3;
@@ -132,6 +132,15 @@ h2 em,
   box-shadow: 0 4px 0 var(--accent-dark);
 }
 
+.button.small.secondary {
+  box-shadow: 0 4px 0 var(--line);
+}
+
+.quiet-link {
+  padding: 12px 0;
+  font-weight: 700;
+}
+
 .chip {
   display: inline-flex;
   align-items: center;
@@ -253,14 +262,8 @@ a.chip:hover {
 .hero-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-}
-
-/* The button for the visitor's own OS is highlighted by site.js. */
-.hero-buttons .button:not(.primary-os) {
-  background: var(--card);
-  color: var(--ink);
-  box-shadow: 0 6px 0 var(--line);
+  align-items: center;
+  gap: 12px 20px;
 }
 
 .hero-note {
@@ -326,6 +329,11 @@ a.chip:hover {
   color: var(--ink);
   font: 15px/1.5 var(--font);
   resize: none;
+}
+
+.demo-input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 .demo-cat-area {
@@ -568,7 +576,7 @@ a.chip:hover {
   cursor: pointer;
 }
 
-.strip-buttons button[aria-checked='true'] {
+.strip-buttons button[aria-pressed='true'] {
   border-color: var(--accent);
   color: var(--accent-dark);
 }
@@ -752,6 +760,7 @@ a.chip:hover {
   place-items: center;
   width: 150px;
   height: 150px;
+  margin-inline: auto;
   border-radius: 50%;
   background: conic-gradient(var(--accent) var(--done, 0%), #efe6ff 0);
 }
@@ -853,7 +862,7 @@ a.chip:hover {
   height: 38px;
   border-radius: 50%;
   background: var(--pink);
-  color: #fff;
+  color: var(--ink);
   font-weight: 900;
 }
 
@@ -1039,6 +1048,62 @@ a.chip:hover {
   text-decoration: underline;
 }
 
+/* --- legal pages ----------------------------------------------------------------------- */
+
+.push-right {
+  margin-left: auto;
+}
+
+.legal {
+  max-width: 720px;
+  padding: 48px 0 0;
+}
+
+.legal h1 {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 5vw, 46px);
+}
+
+.legal h2 {
+  margin: 34px 0 8px;
+  font-size: 22px;
+}
+
+.legal p {
+  margin: 0 0 14px;
+  overflow-wrap: anywhere;
+}
+
+.legal p:last-child {
+  margin-top: 36px;
+}
+
+.legal .legal-updated {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* --- page not found ------------------------------------------------------------------ */
+
+.not-found {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 80vh;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.not-found h1 {
+  margin: 20px 0 8px;
+  font-size: clamp(30px, 5vw, 44px);
+}
+
+.not-found p {
+  margin: 0 0 26px;
+  color: var(--muted);
+}
+
 /* --- responsive -------------------------------------------------------------------------------------- */
 
 @media (max-width: 900px) {
@@ -1071,6 +1136,34 @@ a.chip:hover {
 
   .nav-actions {
     margin-left: auto;
+  }
+}
+
+/* Phones: keep the header on one line; the hero carries the download button. */
+@media (max-width: 620px) {
+  .nav {
+    gap: 8px;
+  }
+
+  .logo-cat {
+    width: 34px;
+    height: 32px;
+  }
+
+  .nav-actions .button {
+    display: none;
+  }
+
+  .home-link {
+    padding: 8px 4px 8px 0;
+  }
+
+  .home-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
   }
 }
 
@@ -1115,6 +1208,8 @@ a.chip:hover {
 }
 
 .lang-toggle button {
+  min-width: 36px;
+  min-height: 32px;
   padding: 4px 9px;
   border: none;
   border-radius: 999px;

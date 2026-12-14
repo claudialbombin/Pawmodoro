@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- This page is served for any missing address, so paths start from the site root. -->
+    <base href="/Pawmodoro/" />
+    <title data-i18n="notFound.metaTitle">Page not found — Pawmodoro</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="stylesheet" href="css/site.css" />
+  </head>
+  <body>
+    <main class="not-found container">
+      <img src="favicon.svg" width="120" height="120" alt="" />
+      <h1 data-i18n="notFound.title">This page wandered off</h1>
+      <p data-i18n="notFound.text">
+        There is nothing at this address. The cat looked everywhere, even under the sofa.
+      </p>
+      <a class="button" href="./" data-i18n="notFound.back">Back to Pawmodoro</a>
+    </main>
+    <footer class="site-footer">
+      <nav class="container footer-inner" aria-label="Footer" data-i18n-aria="footer.label">
+        <ul class="footer-links">
+          <li><a href="privacy.html" data-i18n="footer.privacy">Privacy</a></li>
+          <li><a href="terms.html" data-i18n="footer.terms">Terms</a></li>
+          <li><a href="aviso-legal.html" data-i18n="footer.legalNotice">Legal notice</a></li>
+        </ul>
+      </nav>
+    </footer>
+    <script src="js/i18n.js"></script>
+  </body>
+</html>

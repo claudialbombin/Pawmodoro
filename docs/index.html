@@ -3,9 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pawmodoro — a free cat (or dog) companion for focused work</title>
+    <title data-i18n="meta.title">Pawmodoro — a free cat (or dog) companion for focused work</title>
     <meta
       name="description"
+      data-i18n-content="meta.description"
       content="Pawmodoro is a free desktop cat (or dog) that taps along while you type, runs a focus timer, keeps distractions away and naps with you on breaks. macOS, Windows and Linux."
     />
     <meta property="og:title" content="Pawmodoro — a free cat (or dog) companion for focused work" />
@@ -13,17 +14,30 @@
       property="og:description"
       content="A little cat or dog for your desktop that keeps you company while you focus. Free, offline, no account."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://claudialbombin.github.io/Pawmodoro/" />
+    <meta property="og:image" content="https://claudialbombin.github.io/Pawmodoro/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A ginger cartoon cat typing on a tiny keyboard next to the Pawmodoro name" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://claudialbombin.github.io/Pawmodoro/" />
     <meta name="theme-color" content="#f6f1ff" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
     <link rel="stylesheet" href="css/site.css" />
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
 
     <header class="site-header">
-      <nav class="nav container" aria-label="Main">
-        <a class="home-link" data-home-link href="https://claudialbombin.github.io/#/">&larr; Claudia López</a>
-        <a class="logo" href="#top" aria-label="Pawmodoro home">
+      <nav class="nav container" aria-label="Main" data-i18n-aria="aria.mainNav">
+        <a class="home-link" data-home-link href="https://claudialbombin.github.io/#/"
+          ><span aria-hidden="true">&larr;</span> <span class="home-name">Claudia López</span></a
+        >
+        <a class="logo" href="#top" aria-label="Pawmodoro home" data-i18n-aria="aria.home">
           <span class="logo-cat" id="logo-cat" aria-hidden="true"></span>
           <span>Pawmodoro</span>
         </a>
@@ -41,7 +55,7 @@
             <span aria-hidden="true">/</span>
             <button type="button" data-lang="es" aria-pressed="false">ES</button>
           </div>
-          <a class="button small" href="#download" data-i18n="nav.download">Download free</a>
+          <a class="button small secondary" href="#download" data-i18n="nav.download">Download free</a>
         </div>
       </nav>
     </header>
@@ -57,15 +71,15 @@
             while you type, keeps time while you work, shoos away distractions and curls up for a nap when it's
             break time.
           </p>
-          <div class="hero-buttons" id="hero-buttons">
-            <a class="button" data-os="mac" href="#download" data-i18n="hero.downloadMac">Download for macOS</a>
-            <a class="button" data-os="windows" href="#download" data-i18n="hero.downloadWindows">Download for Windows</a>
-            <a class="button" data-os="linux" href="#download" data-i18n="hero.downloadLinux">Download for Linux</a>
+          <!-- site.js points the main button at the installer for the visitor's system. -->
+          <div class="hero-buttons">
+            <a class="button" id="hero-download" href="#download" data-i18n="nav.download">Download free</a>
+            <a class="quiet-link" id="hero-all" href="#download" data-i18n="hero.allDownloads">See all downloads</a>
           </div>
-          <p class="hero-note" data-i18n="hero.note">No account. No subscription. No paywall. Just a cat (or a dog).</p>
+          <p class="hero-note" id="hero-note" data-i18n="hero.note">No account. No subscription. No paywall. Just a cat (or a dog).</p>
         </div>
 
-        <div class="demo" aria-label="Interactive preview">
+        <div class="demo" role="group" aria-label="Interactive preview" data-i18n-aria="aria.demo">
           <div class="demo-window">
             <div class="demo-bar" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="demo-hints" aria-hidden="true">
@@ -82,10 +96,10 @@
               placeholder="Type anything here and watch the paws go…"
             ></textarea>
             <div class="demo-cat-area">
-              <button class="demo-clock" id="demo-clock" type="button" aria-label="Start a demo focus session">
+              <button class="demo-clock" id="demo-clock" type="button" aria-label="Start or pause a demo focus session" data-i18n-aria="aria.clock">
                 <span id="demo-clock-face">25</span>
               </button>
-              <div class="demo-cat" id="demo-cat" role="img" aria-label="A cartoon cat sitting at a tiny keyboard"></div>
+              <div class="demo-cat" id="demo-cat" role="img" aria-label="A cartoon pet sitting at a tiny keyboard" data-i18n-aria="aria.pet"></div>
               <div class="demo-bubble" id="demo-bubble" role="status"></div>
             </div>
           </div>
@@ -96,7 +110,7 @@
       <section class="coat-strip" aria-labelledby="strip-title">
         <div class="container">
           <h2 class="strip-title" id="strip-title" data-i18n="strip.title">Pick your buddy</h2>
-          <div class="strip-buttons" id="coat-strip" role="radiogroup" aria-labelledby="strip-title"></div>
+          <div class="strip-buttons" id="coat-strip" role="group" aria-labelledby="strip-title"></div>
         </div>
       </section>
 
@@ -111,7 +125,7 @@
           </p>
         </div>
         <div class="coat-gallery" id="coat-gallery"></div>
-        <ul class="tag-list" aria-label="Accessory types">
+        <ul class="tag-list" aria-label="Accessory types" data-i18n-aria="aria.accessories">
           <li class="tag" data-i18n="coats.tagHats">🎩 Hats</li>
           <li class="tag" data-i18n="coats.tagGlasses">🕶️ Glasses</li>
           <li class="tag" data-i18n="coats.tagNeck">🎀 Collars &amp; bows</li>
@@ -124,7 +138,7 @@
           <h2 data-i18n-html="features.title">What your cat <em>can do</em></h2>
           <p data-i18n="features.lead">Seven small things that add up to calmer, more focused days.</p>
         </div>
-        <nav class="feature-chips" aria-label="Features">
+        <nav class="feature-chips" aria-label="Features" data-i18n-aria="nav.features">
           <a class="chip" href="#f-typing" data-i18n="features.chipTyping">⌨️ Typing buddy</a>
           <a class="chip" href="#f-timer" data-i18n="features.chipTimer">⏰ Focus timer</a>
           <a class="chip" href="#f-guard" data-i18n="features.chipGuard">🛡️ Focus guard</a>
@@ -277,8 +291,7 @@
               </a>
             </div>
             <p class="small-print" data-i18n="download.note">
-              The apps aren't signed with a paid certificate, so on first launch macOS may ask you to
-              confirm (right-click → Open) and Windows SmartScreen may show "More info → Run anyway".
+              The apps aren't signed with a paid certificate, so the first launch needs a confirmation. On macOS, try to open it once, then go to System Settings → Privacy &amp; Security and choose "Open Anyway". On Windows, SmartScreen may show "More info → Run anyway".
             </p>
             <p class="small-print">
               <a href="https://github.com/claudialbombin/Pawmodoro/releases" data-i18n="download.all">All releases and checksums →</a>
@@ -319,7 +332,7 @@
           </details>
           <details>
             <summary data-i18n="faq.q7">Does it slow my computer down?</summary>
-            <p data-i18n="faq.a7">It's designed to sit quietly: the cat is a small vector drawing, the timer ticks a few times a second, and nothing runs in the background when you're not in a session.</p>
+            <p data-i18n="faq.a7">It's designed to sit quietly: the cat is a small vector drawing, and the timer and the focus guard only run during a session. Between sessions it just waits for key presses so the paws can move.</p>
           </details>
           <details>
             <summary data-i18n="faq.q8">Can I change keyboard sounds?</summary>
@@ -339,7 +352,7 @@
           </details>
           <details id="privacy">
             <summary data-i18n="faq.q12">What about privacy?</summary>
-            <p data-i18n="faq.a12">Everything stays on your computer: settings and stats live in a local file. No account, no analytics, no network requests. This website doesn't use cookies either — it only remembers your language choice in your own browser.</p>
+            <p data-i18n="faq.a12">Everything the app knows stays on your computer: settings and stats live in a local file. No account, no analytics, no network requests. This website has no analytics and sets no cookies; it only remembers your language choice in your own browser. It is hosted on GitHub Pages, and GitHub logs visitors' IP addresses for security.</p>
           </details>
         </div>
       </section>
@@ -352,7 +365,9 @@
           <li><a href="#features" data-i18n="nav.features">Features</a></li>
           <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
           <li><a href="https://github.com/claudialbombin/Pawmodoro" data-i18n="nav.github">GitHub</a></li>
-          <li><a href="#privacy" data-i18n="footer.privacy">Privacy</a></li>
+          <li><a href="privacy.html" data-i18n="footer.privacy">Privacy</a></li>
+          <li><a href="terms.html" data-i18n="footer.terms">Terms</a></li>
+          <li><a href="aviso-legal.html" data-i18n="footer.legalNotice">Legal notice</a></li>
         </ul>
         <p class="footer-small" data-i18n="footer.small">© 2026 Pawmodoro contributors · MIT licence · Made with love for cats and calm desks.</p>
         <p class="footer-small">

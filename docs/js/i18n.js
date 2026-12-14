@@ -6,6 +6,7 @@
 //   data-i18n-html="key"        -> innerHTML (for <em>, <br>)
 //   data-i18n-placeholder="key" -> placeholder attribute
 //   data-i18n-aria="key"        -> aria-label attribute
+//   data-i18n-content="key"     -> content attribute (meta tags)
 (function () {
   'use strict';
 
@@ -49,6 +50,7 @@
     });
     each('data-i18n-placeholder', (el, value) => el.setAttribute('placeholder', value));
     each('data-i18n-aria', (el, value) => el.setAttribute('aria-label', value));
+    each('data-i18n-content', (el, value) => el.setAttribute('content', value));
   }
 
   function updateToggle() {
